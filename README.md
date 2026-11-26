@@ -6,6 +6,13 @@ General Public License v3.0.
 
 Production runs at <https://sign.talent.plaqad.com>, where Plaqad Talent sends HR documents for signature.
 
+Production is hosted in the **ailabs-bhm** Railway workspace:
+[plaqad-sign](https://railway.com/project/445f0008-e256-4e5b-a28d-4746f9ed9090).
+The Cloudflare `plaqad-sign-proxy` Worker preserves the public URL and cookie isolation.
+The app uses a private GHCR image pinned by digest and PostgreSQL 18 on a persistent Railway volume.
+PDFs remain in PostgreSQL; daily and weekly Railway volume backups are enabled.
+Deployment settings and rollback procedures are in Plaqad Talent's `deploy/documenso/README.md`.
+
 ## Changes from Documenso
 
 Plaqad changes presentation only:
@@ -29,15 +36,19 @@ links to its exact tag from the product footer through `PLAQAD_SIGN_SOURCE_URL` 
 
 1. Set `PLAQAD_SIGN_RELEASE` in `packages/lib/constants/plaqad-sign.ts` to the new tag, commit and push `main`.
 2. Tag that commit with the same name and push the tag.
-3. From a clean checkout of the tag, build and push the image with Fly's remote builder. `fly.build.toml` builds
-   from source; the production app config pins an image, so do not build with it:
+3. From a clean checkout of the tag, authenticate to GHCR with package-write access, then build and push:
 
    ```sh
-   fly deploy --build-only --push -c fly.build.toml --image-label <tag>
+   docker buildx build --platform linux/amd64 -f docker/Dockerfile \
+     -t ghcr.io/bhm-ailabs/plaqad-sign:<tag> --push .
    ```
 
-4. Pin `registry.fly.io/plaqad-sign:<tag>@sha256:<digest>` in Plaqad Talent's `deploy/documenso/fly/fly.toml` and
-   deploy by following that runbook. Roll back by redeploying the previously pinned digest.
+4. Take a Railway database-volume backup. In the `plaqad-sign` service's source settings, pin
+   `ghcr.io/bhm-ailabs/plaqad-sign:<tag>@sha256:<digest>` and deploy. Private-image credentials live in
+   Railway's registry settings, never application variables or source control.
+5. Verify `/api/health`, `/api/certificate-status`, and the signed-in UI at the public URL.
+   Roll back to the preceding image only when its schema remains compatible; otherwise restore the
+   matching database backup under a write freeze, following the Talent runbook.
 
 ## Upgrading Documenso
 
