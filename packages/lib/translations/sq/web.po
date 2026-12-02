@@ -8725,3 +8725,71 @@ msgstr "Token-i juaj është krijuar me sukses! Sigurohuni që ta kopjoni pasi n
 msgid "Your tokens will be shown here once you create them."
 msgstr "Token-ët tuaj do të shfaqen këtu sapo t'i krijoni."
 
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "We couldn't send a code. Wait a minute and try again. If this continues, contact the sender."
+msgstr ""
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "Code not sent"
+msgstr ""
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "We couldn't resend the code. Wait a minute and try again. Your document is unchanged."
+msgstr ""
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "Confirm it’s you"
+msgstr ""
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "This document requires a separate identity check. Your document and entries stay here; you will still review and confirm the final action."
+msgstr ""
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "Send a 6-digit code to {maskedEmail}"
+msgstr ""
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "You can request another code in {resendSeconds}s."
+msgstr ""
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "Enter the code already sent"
+msgstr ""
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "We've sent a 6-digit code to {maskedEmail}. Enter it to continue to the final review. Entering a code does not sign or approve this document."
+msgstr ""
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "Verification code"
+msgstr ""
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "This code has expired. Request a new code below. Your document entries are kept."
+msgstr ""
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "Continue to final review"
+msgstr ""
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "Resend in {resendSeconds}s"
+msgstr ""
+
+#: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
+msgid "That code is incorrect or has expired. Check your code or request a new one. Your document entries are kept."
+msgstr ""
+
+#: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
+msgid "Your code will be checked when you confirm below. Review the document and disclosure before completing this action."
+msgstr ""
+
+#: packages/lib/server-only/2fa/email/send-2fa-token-email.ts
+msgid "Your document verification code"
+msgstr ""
+
+#: packages/email/template-components/template-access-auth-2fa.tsx
+msgid "Hi {userName}, use this code to confirm it's you for \"{documentTitle}\". You will still review and confirm the final action in Plaqad Sign. This code alone does not sign or approve the document."
+msgstr ""

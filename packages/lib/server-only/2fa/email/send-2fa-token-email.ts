@@ -89,7 +89,7 @@ export const send2FATokenEmail = async ({ token, envelopeId }: Send2FATokenEmail
 
   const i18n = await getI18nInstance(emailLanguage);
 
-  const subject = i18n._(msg`Your two-factor authentication code`);
+  const subject = i18n._(msg`Your document verification code`);
 
   const template = createElement(AccessAuth2FAEmailTemplate, {
     documentTitle: envelope.title,
