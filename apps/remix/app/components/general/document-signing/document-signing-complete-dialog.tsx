@@ -145,6 +145,8 @@ export const DocumentSigningCompleteDialog = ({
         name: defaultNextSigner?.name ?? '',
         email: defaultNextSigner?.email ?? '',
       });
+      setShowTwoFactorForm(false);
+      setTwoFactorValidationError(null);
     }
 
     setShowDialog(open);
@@ -186,7 +188,7 @@ export const DocumentSigningCompleteDialog = ({
         // This was a 2FA validation failure - show the 2FA dialog again with error
         form.setValue('accessAuthOptions', undefined);
 
-        setTwoFactorValidationError('Invalid verification code. Please try again.');
+        setTwoFactorValidationError(t`That code is incorrect or has expired. Check your code or request a new one. Your document entries are kept.`);
         setShowTwoFactorForm(true);
 
         return;
@@ -211,14 +213,11 @@ export const DocumentSigningCompleteDialog = ({
     }
   };
 
-  const onTwoFactorFormSubmit = (validatedAuthOptions: TRecipientAccessAuth) => {
-    form.setValue('accessAuthOptions', validatedAuthOptions);
+  const onTwoFactorFormSubmit = (authOptions: TRecipientAccessAuth) => {
+    form.setValue('accessAuthOptions', authOptions);
 
     setShowTwoFactorForm(false);
     setTwoFactorValidationError(null);
-
-    // Now trigger the form submission with auth options
-    void form.handleSubmit(onFormSubmit)();
   };
 
   return (
@@ -279,15 +278,18 @@ export const DocumentSigningCompleteDialog = ({
           <p className="font-medium text-muted-foreground text-sm">{documentTitle}</p>
         </div>
 
-        {match({ hasChildren: Boolean(children), showTwoFactorForm })
-          .with({ hasChildren: true }, () => children)
-          .with({ showTwoFactorForm: true }, () => (
+        {!children && completionRequires2FA && (
+          <div hidden={!showTwoFactorForm}>
             <AccessAuth2FAForm
               token={recipient.token}
               error={twoFactorValidationError}
               onSubmit={onTwoFactorFormSubmit}
             />
-          ))
+          </div>
+        )}
+        {match({ hasChildren: Boolean(children), showTwoFactorForm })
+          .with({ hasChildren: true }, () => children)
+          .with({ showTwoFactorForm: true }, () => null)
           .otherwise(() => (
             <fieldset disabled={form.formState.isSubmitting} className="border-none p-0">
               {recipientPayload && !recipientPayload.email && (
@@ -388,6 +390,11 @@ export const DocumentSigningCompleteDialog = ({
                     </div>
                   )}
 
+                  {form.watch('accessAuthOptions') && (
+                    <p role="status" className="mb-4 text-muted-foreground text-sm">
+                      <Trans>Your code will be checked when you confirm below. Review the document and disclosure before completing this action.</Trans>
+                    </p>
+                  )}
                   <DocumentSigningDisclosure />
 
                   <DialogFooter className="mt-4">

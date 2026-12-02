@@ -16255,3 +16255,71 @@ msgstr "Zoom in"
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "Zoom out"
 msgstr "Zoom out"
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "We couldn't send a code. Wait a minute and try again. If this continues, contact the sender."
+msgstr "We couldn't send a code. Wait a minute and try again. If this continues, contact the sender."
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "Code not sent"
+msgstr "Code not sent"
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "We couldn't resend the code. Wait a minute and try again. Your document is unchanged."
+msgstr "We couldn't resend the code. Wait a minute and try again. Your document is unchanged."
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "Confirm it’s you"
+msgstr "Confirm it’s you"
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "This document requires a separate identity check. Your document and entries stay here; you will still review and confirm the final action."
+msgstr "This document requires a separate identity check. Your document and entries stay here; you will still review and confirm the final action."
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "Send a 6-digit code to {maskedEmail}"
+msgstr "Send a 6-digit code to {maskedEmail}"
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "You can request another code in {resendSeconds}s."
+msgstr "You can request another code in {resendSeconds}s."
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "Enter the code already sent"
+msgstr "Enter the code already sent"
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "We've sent a 6-digit code to {maskedEmail}. Enter it to continue to the final review. Entering a code does not sign or approve this document."
+msgstr "We've sent a 6-digit code to {maskedEmail}. Enter it to continue to the final review. Entering a code does not sign or approve this document."
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "Verification code"
+msgstr "Verification code"
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "This code has expired. Request a new code below. Your document entries are kept."
+msgstr "This code has expired. Request a new code below. Your document entries are kept."
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "Continue to final review"
+msgstr "Continue to final review"
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "Resend in {resendSeconds}s"
+msgstr "Resend in {resendSeconds}s"
+
+#: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
+msgid "That code is incorrect or has expired. Check your code or request a new one. Your document entries are kept."
+msgstr "That code is incorrect or has expired. Check your code or request a new one. Your document entries are kept."
+
+#: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
+msgid "Your code will be checked when you confirm below. Review the document and disclosure before completing this action."
+msgstr "Your code will be checked when you confirm below. Review the document and disclosure before completing this action."
+
+#: packages/lib/server-only/2fa/email/send-2fa-token-email.ts
+msgid "Your document verification code"
+msgstr "Your document verification code"
+
+#: packages/email/template-components/template-access-auth-2fa.tsx
+msgid "Hi {userName}, use this code to confirm it's you for \"{documentTitle}\". You will still review and confirm the final action in Plaqad Sign. This code alone does not sign or approve the document."
+msgstr "Hi {userName}, use this code to confirm it's you for \"{documentTitle}\". You will still review and confirm the final action in Plaqad Sign. This code alone does not sign or approve the document."

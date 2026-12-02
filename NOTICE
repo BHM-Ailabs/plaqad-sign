@@ -9,8 +9,10 @@ Modifications: Copyright (c) 2026 Plaqad (BHM-Ailabs).
 Modified on 2026-10-30 to apply Plaqad Sign branding (name, logos, icons,
 colours, page metadata, email presentation, default support address and PDF
 signature reason) and to add "Powered by Documenso" attribution and a link to
-this source code. Signing, sealing, audit, API and data-handling behaviour are
-unchanged. The modifications are licensed under AGPL-3.0.
+this source code. Modified on 2026-12-02 to clarify recipient identity checks,
+retain signing context, add email-code recovery and require a separate final
+confirmation after code entry. Signing policy, sealing, audit, API and data
+handling remain unchanged. The modifications are licensed under AGPL-3.0.
 
 packages/ee is licensed separately under the Documenso Commercial License
 (packages/ee/LICENSE). Plaqad Sign does not enable or modify Enterprise Edition

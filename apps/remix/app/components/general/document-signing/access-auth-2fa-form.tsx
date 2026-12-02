@@ -3,7 +3,7 @@ import { trpc } from '@documenso/trpc/react';
 import { cn } from '@documenso/ui/lib/utils';
 import { Alert } from '@documenso/ui/primitives/alert';
 import { Button } from '@documenso/ui/primitives/button';
-import { Form, FormField, FormItem } from '@documenso/ui/primitives/form/form';
+import { Form, FormField, FormItem, FormMessage } from '@documenso/ui/primitives/form/form';
 import { PinInput, PinInputGroup, PinInputSlot } from '@documenso/ui/primitives/pin-input';
 import { useToast } from '@documenso/ui/primitives/use-toast';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -22,7 +22,7 @@ type FormStep = 'method-selection' | 'code-input';
 type TwoFactorMethod = 'email' | 'authenticator';
 
 const ZAccessAuth2FAFormSchema = z.object({
-  token: z.string().length(6, { message: 'Token must be 6 characters long' }),
+  token: z.string().regex(/^\d{6}$/, { message: 'Enter the 6-digit code' }),
 });
 
 type TAccessAuth2FAFormSchema = z.infer<typeof ZAccessAuth2FAFormSchema>;
@@ -39,25 +39,41 @@ export const AccessAuth2FAForm = ({ onSubmit, token, error }: AccessAuth2FAFormP
 
   const [expiresAt, setExpiresAt] = useState<Date | null>(null);
   const [millisecondsRemaining, setMillisecondsRemaining] = useState<number | null>(null);
+  const [resendAt, setResendAt] = useState(0);
+  const [resendSeconds, setResendSeconds] = useState(0);
+  const [requestError, setRequestError] = useState<string | null>(null);
 
   const { _ } = useLingui();
   const { toast } = useToast();
 
-  const { user } = useRequiredDocumentSigningAuthContext();
+  const { user, recipient } = useRequiredDocumentSigningAuthContext();
+  const [emailName, emailDomain] = recipient.email.split('@');
+  const maskedEmail = emailDomain ? `${emailName.slice(0, 2)}•••@${emailDomain}` : '•••';
 
   const { mutateAsync: request2FAEmail, isPending: isRequesting2FAEmail } =
     trpc.document.accessAuth.request2FAEmail.useMutation();
 
   const form = useForm({
     resolver: zodResolver(ZAccessAuth2FAFormSchema),
+    mode: 'onChange',
     defaultValues: {
       token: '',
     },
   });
 
-  const hasAuthenticatorEnabled = user?.twoFactorEnabled === true;
+  useEffect(() => {
+    if (error) {
+      form.setFocus('token');
+    }
+  }, [error, form]);
+
+  const hasAuthenticatorEnabled = user?.twoFactorEnabled === true && user.email === recipient.email;
 
   const onMethodSelect = async (method: TwoFactorMethod) => {
+    if (method === 'email' && (isRequesting2FAEmail || resendSeconds > 0)) {
+      return;
+    }
+    setRequestError(null);
     setSelectedMethod(method);
 
     if (method === 'email') {
@@ -68,16 +84,15 @@ export const AccessAuth2FAForm = ({ onSubmit, token, error }: AccessAuth2FAFormP
 
         setExpiresAt(result.expiresAt);
         setMillisecondsRemaining(result.expiresAt.valueOf() - Date.now());
+        setResendAt(Date.now() + 60_000);
+        setResendSeconds(60);
+        form.reset();
 
         setStep('code-input');
       } catch (error) {
-        toast({
-          title: _(msg`An error occurred`),
-          description: _(
-            msg`We encountered an unknown error while attempting to request the two-factor authentication code. Please try again later.`,
-          ),
-          variant: 'destructive',
-        });
+        const message = _(msg`We couldn't send a code. Wait a minute and try again. If this continues, contact the sender.`);
+        setRequestError(message);
+        toast({ title: _(msg`Code not sent`), description: message, variant: 'destructive' });
 
         return;
       }
@@ -91,10 +106,9 @@ export const AccessAuth2FAForm = ({ onSubmit, token, error }: AccessAuth2FAFormP
       return;
     }
 
-    // Prepare the auth options for the completion attempt
     const accessAuthOptions: TRecipientAccessAuth = {
       type: 'TWO_FACTOR_AUTH',
-      token: data.token, // Just the user's code - backend will validate using method type
+      token: data.token,
       method: selectedMethod,
     };
 
@@ -104,15 +118,14 @@ export const AccessAuth2FAForm = ({ onSubmit, token, error }: AccessAuth2FAFormP
   const onGoBack = () => {
     setStep('method-selection');
     setSelectedMethod(null);
-    setExpiresAt(null);
-    setMillisecondsRemaining(null);
   };
 
   const onResendEmail = async () => {
-    if (selectedMethod !== 'email') {
+    if (selectedMethod !== 'email' || isRequesting2FAEmail || resendSeconds > 0) {
       return;
     }
 
+    setRequestError(null);
     try {
       const result = await request2FAEmail({
         token: token,
@@ -120,14 +133,13 @@ export const AccessAuth2FAForm = ({ onSubmit, token, error }: AccessAuth2FAFormP
 
       setExpiresAt(result.expiresAt);
       setMillisecondsRemaining(result.expiresAt.valueOf() - Date.now());
+      setResendAt(Date.now() + 60_000);
+      setResendSeconds(60);
+      form.reset();
     } catch (error) {
-      toast({
-        title: _(msg`An error occurred`),
-        description: _(
-          msg`We encountered an unknown error while attempting to request the two-factor authentication code. Please try again later.`,
-        ),
-        variant: 'destructive',
-      });
+      const message = _(msg`We couldn't resend the code. Wait a minute and try again. Your document is unchanged.`);
+      setRequestError(message);
+      toast({ title: _(msg`Code not sent`), description: message, variant: 'destructive' });
     }
   };
 
@@ -136,29 +148,29 @@ export const AccessAuth2FAForm = ({ onSubmit, token, error }: AccessAuth2FAFormP
       if (expiresAt) {
         setMillisecondsRemaining(expiresAt.valueOf() - Date.now());
       }
+      setResendSeconds(Math.max(0, Math.ceil((resendAt - Date.now()) / 1000)));
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [expiresAt]);
+  }, [expiresAt, resendAt]);
 
   return (
     <div className="py-4">
+      {(error || requestError) && (
+        <Alert role="alert" variant="destructive" padding="tight" className="mb-4 text-sm">
+          {requestError || error}
+        </Alert>
+      )}
       {step === 'method-selection' && (
         <div className="space-y-4">
           <div>
             <h3 className="font-semibold text-lg">
-              <Trans>Choose verification method</Trans>
+              <Trans>Confirm it’s you</Trans>
             </h3>
             <p className="text-muted-foreground text-sm">
-              <Trans>Please select how you'd like to receive your verification code.</Trans>
+              <Trans>This document requires a separate identity check. Your document and entries stay here; you will still review and confirm the final action.</Trans>
             </p>
           </div>
-
-          {error && (
-            <Alert variant="destructive" padding="tight" className="text-sm">
-              {error}
-            </Alert>
-          )}
 
           <div className="space-y-3">
             <Button
@@ -166,7 +178,7 @@ export const AccessAuth2FAForm = ({ onSubmit, token, error }: AccessAuth2FAFormP
               variant="outline"
               className="flex h-auto w-full justify-start gap-3 p-4"
               onClick={async () => onMethodSelect('email')}
-              disabled={isRequesting2FAEmail}
+              disabled={isRequesting2FAEmail || resendSeconds > 0}
             >
               <MailIcon className="h-5 w-5" />
               <div className="text-left">
@@ -174,10 +186,16 @@ export const AccessAuth2FAForm = ({ onSubmit, token, error }: AccessAuth2FAFormP
                   <Trans>Email verification</Trans>
                 </div>
                 <div className="text-muted-foreground text-sm">
-                  <Trans>We'll send a 6-digit code to your email</Trans>
+                  <Trans>Send a 6-digit code to {maskedEmail}</Trans>
                 </div>
               </div>
             </Button>
+            {resendSeconds > 0 && <p role="status" className="text-muted-foreground text-sm"><Trans>You can request another code in {resendSeconds}s.</Trans></p>}
+            {expiresAt && expiresAt.valueOf() > Date.now() && (
+              <Button type="button" variant="ghost" onClick={() => { setSelectedMethod('email'); setStep('code-input'); }}>
+                <Trans>Enter the code already sent</Trans>
+              </Button>
+            )}
 
             {hasAuthenticatorEnabled && (
               <Button
@@ -205,7 +223,7 @@ export const AccessAuth2FAForm = ({ onSubmit, token, error }: AccessAuth2FAFormP
       {step === 'code-input' && (
         <div className="space-y-4">
           <div className="flex items-center gap-2">
-            <Button type="button" variant="ghost" size="sm" onClick={onGoBack}>
+            <Button type="button" variant="ghost" size="sm" onClick={onGoBack} aria-label={_(msg`Choose verification method`)}>
               <ArrowLeftIcon className="h-4 w-4" />
             </Button>
 
@@ -217,7 +235,7 @@ export const AccessAuth2FAForm = ({ onSubmit, token, error }: AccessAuth2FAFormP
           <div className="text-muted-foreground text-sm">
             {selectedMethod === 'email' ? (
               <Trans>
-                We've sent a 6-digit verification code to your email. Please enter it below to complete the document.
+                We've sent a 6-digit code to {maskedEmail}. Enter it to continue to the final review. Entering a code does not sign or approve this document.
               </Trans>
             ) : (
               <Trans>Please open your authenticator app and enter the 6-digit code for this document.</Trans>
@@ -237,9 +255,12 @@ export const AccessAuth2FAForm = ({ onSubmit, token, error }: AccessAuth2FAFormP
                         maxLength={6}
                         autoFocus
                         inputMode="numeric"
+                        autoComplete="one-time-code"
+                        pasteTransformer={(value) => value.replace(/[\s-]/g, '')}
                         pattern="^\d+$"
-                        aria-label="2FA code"
+                        aria-label={_(msg`Verification code`)}
                         containerClassName="h-12 justify-center"
+                        className="selection:bg-transparent selection:text-transparent"
                       >
                         <PinInputGroup>
                           <PinInputSlot className="h-12 w-12 text-lg" index={0} />
@@ -250,6 +271,7 @@ export const AccessAuth2FAForm = ({ onSubmit, token, error }: AccessAuth2FAFormP
                           <PinInputSlot className="h-12 w-12 text-lg" index={5} />
                         </PinInputGroup>
                       </PinInput>
+                      <FormMessage />
 
                       {expiresAt && millisecondsRemaining !== null && (
                         <div
@@ -257,9 +279,11 @@ export const AccessAuth2FAForm = ({ onSubmit, token, error }: AccessAuth2FAFormP
                             'text-destructive': millisecondsRemaining <= 0,
                           })}
                         >
-                          <Trans>
-                            Expires in {DateTime.fromMillis(Math.max(millisecondsRemaining, 0)).toFormat('mm:ss')}
-                          </Trans>
+                          {millisecondsRemaining <= 0 ? (
+                            <Trans>This code has expired. Request a new code below. Your document entries are kept.</Trans>
+                          ) : (
+                            <Trans>Expires in {DateTime.fromMillis(millisecondsRemaining).toFormat('mm:ss')}</Trans>
+                          )}
                         </div>
                       )}
                     </FormItem>
@@ -271,10 +295,10 @@ export const AccessAuth2FAForm = ({ onSubmit, token, error }: AccessAuth2FAFormP
                     type="submit"
                     form="access-auth-2fa-form"
                     className="w-full"
-                    disabled={!form.formState.isValid}
+                    disabled={!form.formState.isValid || (selectedMethod === 'email' && millisecondsRemaining !== null && millisecondsRemaining <= 0)}
                     loading={isRequesting2FAEmail || form.formState.isSubmitting}
                   >
-                    <Trans>Verify & Complete</Trans>
+                    <Trans>Continue to final review</Trans>
                   </Button>
 
                   {selectedMethod === 'email' && (
@@ -284,9 +308,10 @@ export const AccessAuth2FAForm = ({ onSubmit, token, error }: AccessAuth2FAFormP
                       size="sm"
                       className="w-full"
                       onClick={onResendEmail}
+                      disabled={resendSeconds > 0}
                       loading={isRequesting2FAEmail}
                     >
-                      <Trans>Resend code</Trans>
+                      {resendSeconds > 0 ? <Trans>Resend in {resendSeconds}s</Trans> : <Trans>Resend code</Trans>}
                     </Button>
                   )}
                 </div>

@@ -33,11 +33,10 @@ export const DocumentSigningAuthPageView = ({ email, emailHasAccount }: Document
     try {
       setIsSigningOut(true);
 
-      let redirectPath = formatPath('/signin');
-
-      if (email) {
-        redirectPath = emailHasAccount ? formatPath(`/signin#email=${email}`) : formatPath(`/signup#email=${email}`);
-      }
+      const currentPath = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      const entry = email && !emailHasAccount ? '/signup' : '/signin';
+      const emailHash = email ? `#email=${encodeURIComponent(email)}` : '';
+      const redirectPath = formatPath(`${entry}?returnTo=${encodeURIComponent(currentPath)}${emailHash}`);
 
       await authClient.signOut({
         redirectPath,

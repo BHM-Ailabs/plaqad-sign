@@ -8,14 +8,15 @@ Production runs at <https://sign.talent.plaqad.com>, where Plaqad Talent sends H
 
 ## Changes from Documenso
 
-Plaqad changes presentation only:
+Plaqad changes presentation and the recipient confirmation experience:
 
 - product name, logos, icons, colours and page metadata;
 - email presentation and default sender identity;
 - "Powered by Documenso" attribution and an in-product link to this source code;
 - default support address and PDF signature reason.
+- request-bound email-code guidance, resend recovery and a separate final signature confirmation after code entry.
 
-Signing, sealing, audit evidence, the API, webhooks and data handling are unchanged from upstream. This repository
+Signing policy, sealing, audit evidence, the API, webhooks and data handling are unchanged from upstream. This repository
 is a fork of Documenso; the exact modifications are the commits on top of upstream tag `v2.21.1`
 (`git log v2.21.1..main`).
 
