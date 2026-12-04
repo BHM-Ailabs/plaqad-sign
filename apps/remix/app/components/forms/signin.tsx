@@ -3,6 +3,7 @@ import { AuthenticationErrorCode } from '@documenso/auth/server/lib/errors/error
 import { formatPath } from '@documenso/lib/constants/app';
 import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import { env } from '@documenso/lib/utils/env';
+import { normalizeReturnTo } from '@documenso/lib/utils/is-valid-return-to';
 import { zEmail } from '@documenso/lib/utils/zod';
 import { trpc } from '@documenso/trpc/react';
 import { ZCurrentPasswordSchema } from '@documenso/trpc/server/auth-router/schema';
@@ -288,7 +289,7 @@ export const SignInForm = ({
     setIsPlaqadLoading(true);
 
     try {
-      await authClient.signInWithPlaqad({ redirectPath });
+      await authClient.signInWithPlaqad({ redirectPath: normalizeReturnTo(redirectPath) });
     } catch (err) {
       setIsPlaqadLoading(false);
 
