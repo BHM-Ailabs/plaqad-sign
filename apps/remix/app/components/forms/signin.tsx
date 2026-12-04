@@ -31,12 +31,14 @@ import { Link, useNavigate } from 'react-router';
 import { match } from 'ts-pattern';
 import { z } from 'zod';
 
-const CommonErrorMessages: Record<string, MessageDescriptor> = {
+export const SIGNIN_ERROR_MESSAGES: Record<string, MessageDescriptor> = {
   [AuthenticationErrorCode.AccountDisabled]: msg`This account has been disabled. Please contact support.`,
+  [AuthenticationErrorCode.PlaqadAccountNotProvisioned]: msg`Your work email is not enabled for Plaqad Sign. Ask your administrator to enable your work email, then try again.`,
+  TWO_FACTOR_AUTH_FAILED: msg`Your Sign account has two-factor authentication enabled. Sign in with your email/password or passkey instead.`,
 };
 
 const handleFallbackErrorMessages = (code: string) => {
-  const message = CommonErrorMessages[code];
+  const message = SIGNIN_ERROR_MESSAGES[code];
 
   if (!message) {
     return msg`An unknown error occurred`;
@@ -63,6 +65,7 @@ export type SignInFormProps = {
   isGoogleSSOEnabled?: boolean;
   isMicrosoftSSOEnabled?: boolean;
   isOIDCSSOEnabled?: boolean;
+  isPlaqadSSOEnabled?: boolean;
   oidcProviderLabel?: string;
   returnTo?: string;
 
@@ -79,6 +82,7 @@ export const SignInForm = ({
   isGoogleSSOEnabled,
   isMicrosoftSSOEnabled,
   isOIDCSSOEnabled,
+  isPlaqadSSOEnabled,
   oidcProviderLabel,
   returnTo,
   hideForgotPassword = false,
@@ -100,6 +104,7 @@ export const SignInForm = ({
   const twoFactorTurnstileRef = useRef<TurnstileInstance>(null);
 
   const [isPasskeyLoading, setIsPasskeyLoading] = useState(false);
+  const [isPlaqadLoading, setIsPlaqadLoading] = useState(false);
 
   const redirectPath = useMemo(() => {
     // Handle SSR
@@ -279,6 +284,24 @@ export const SignInForm = ({
     }
   };
 
+  const onSignInWithPlaqadClick = async () => {
+    setIsPlaqadLoading(true);
+
+    try {
+      await authClient.signInWithPlaqad({ redirectPath });
+    } catch (err) {
+      setIsPlaqadLoading(false);
+
+      const error = AppError.parseError(err);
+
+      toast({
+        title: _(msg`Unable to sign in`),
+        description: _(handleFallbackErrorMessages(error.code)),
+        variant: 'destructive',
+      });
+    }
+  };
+
   const onSignInWithGoogleClick = async () => {
     try {
       await authClient.google.signIn({
@@ -336,7 +359,34 @@ export const SignInForm = ({
   return (
     <Form {...form}>
       <form className={cn('flex w-full flex-col gap-y-4', className)} onSubmit={form.handleSubmit(onFormSubmit)}>
-        <fieldset className="flex w-full flex-col gap-y-4" disabled={isSubmitting || isPasskeyLoading}>
+        <fieldset
+          className="flex w-full flex-col gap-y-4"
+          disabled={isSubmitting || isPasskeyLoading || isPlaqadLoading}
+        >
+          {isPlaqadSSOEnabled && (
+            <>
+              <Button
+                type="button"
+                size="lg"
+                loading={isPlaqadLoading}
+                className="dark:bg-documenso dark:hover:opacity-90"
+                onClick={onSignInWithPlaqadClick}
+              >
+                <Trans>Continue with Plaqad</Trans>
+              </Button>
+
+              {isEmailPasswordSigninEnabled && (
+                <div className="relative flex items-center justify-center gap-x-4 py-2 text-xs uppercase">
+                  <div className="h-px flex-1 bg-border" />
+                  <span className="bg-transparent text-muted-foreground">
+                    <Trans>Or sign in with email</Trans>
+                  </span>
+                  <div className="h-px flex-1 bg-border" />
+                </div>
+              )}
+            </>
+          )}
+
           {isEmailPasswordSigninEnabled && (
             <>
               <FormField

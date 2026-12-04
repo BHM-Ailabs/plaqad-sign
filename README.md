@@ -15,17 +15,45 @@ Deployment settings and rollback procedures are in Plaqad Talent's `deploy/docum
 
 ## Changes from Documenso
 
-Plaqad changes presentation and the recipient confirmation experience:
+Plaqad changes include:
 
 - product name, logos, icons, colours and page metadata;
 - email presentation and default sender identity;
 - "Powered by Documenso" attribution and an in-product link to this source code;
-- default support address and PDF signature reason.
-- request-bound email-code guidance, resend recovery and a separate final signature confirmation after code entry.
+- default support address and PDF signature reason;
+- request-bound email-code guidance, resend recovery and a separate final signature confirmation after code entry;
+- native Plaqad sign-in for existing, administrator-provisioned Sign accounts.
 
-Signing policy, sealing, audit evidence, the API, webhooks and data handling are unchanged from upstream. This repository
+Signing policy, sealing, audit evidence, document APIs, webhooks and document storage remain unchanged. This repository
 is a fork of Documenso; the exact modifications are the commits on top of upstream tag `v2.21.1`
 (`git log v2.21.1..main`).
+
+## Private access and Plaqad login
+
+Plaqad Sign remains a private service. Keep `NEXT_PUBLIC_DISABLE_SIGNUP=true` in production.
+Administrators must provision each user's Sign account with their work email and grant the required
+organisation/team membership separately. A central Plaqad account alone does not grant access to Sign.
+
+To enable **Continue with Plaqad**:
+
+1. Register Sign as a client in central Plaqad Auth with the exact redirect URI
+   `https://sign.talent.plaqad.com/api/auth/callback/plaqad` (or your Sign origin followed by
+   `/api/auth/callback/plaqad`). Set `NEXT_PUBLIC_WEBAPP_URL` to that Sign origin.
+2. Configure server-only `NEXT_PRIVATE_PLAQAD_CLIENT_ID`, `NEXT_PRIVATE_PLAQAD_CLIENT_SECRET` and
+   `NEXT_PRIVATE_PLAQAD_SERVICE_ID`. Use the central service's internal database ID, not a workspace ID or OAuth client ID.
+   `NEXT_PRIVATE_PLAQAD_AUTH_URL` defaults to `https://account-api.plaqad.com`.
+   Never expose these settings through `NEXT_PUBLIC_*` variables.
+3. Use **Continue with Plaqad** on the normal sign-in page. The central account must have a verified email
+   matching an existing Sign account. If access is not provisioned, ask the Sign administrator to enable that
+   work email. Central roles and entitlements do not change Sign permissions or memberships.
+
+This integration uses Plaqad's authorization-code flow, not OIDC discovery; leave existing Google, Microsoft
+and OIDC configuration separate. Password and passkey login remain available according to their existing
+settings. Users with local two-factor authentication must use password or passkey login. The global
+`NEXT_PUBLIC_DISABLE_SIGNIN` switch also disables Plaqad login.
+
+Plaqad login is not offered in embedded signing popups: those use a separate nonce-bound authentication flow.
+Existing embedded login methods remain unchanged.
 
 ## Source code offer
 

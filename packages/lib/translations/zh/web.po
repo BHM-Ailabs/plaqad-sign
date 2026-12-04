@@ -1745,10 +1745,6 @@ msgstr "所有收件人都已签署。文档正在处理中，您很快会收到
 msgid "All recipients will be notified"
 msgstr "所有收件人都会收到通知"
 
-#: apps/remix/app/components/general/app-nav-mobile.tsx
-msgid "All rights reserved."
-msgstr "版权所有。"
-
 #: packages/email/template-components/template-document-cancel.tsx
 msgid "All signatures have been voided."
 msgstr "所有签名均已作废。"
@@ -1866,8 +1862,6 @@ msgstr "已存在使用该地址的邮箱。"
 #: apps/remix/app/components/forms/reset-password.tsx
 #: apps/remix/app/components/forms/signup.tsx
 #: apps/remix/app/components/general/claim-account.tsx
-#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
-#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.groups.$id.tsx
@@ -2712,7 +2706,7 @@ msgstr "继续使用 Plaqad Sign 提供的电子签署服务，即表示你已�
 msgid "By proceeding with your electronic signature, you acknowledge and consent that it will be used to sign the given document and holds the same legal validity as a handwritten signature. By completing the electronic signing process, you affirm your understanding and acceptance of these conditions."
 msgstr "继续进行电子签署，即表示你确认并同意你的电子签名将用于签署相应文档，并具有与手写签名相同的法律效力。完成电子签署流程即代表你理解并接受这些条款。"
 
-#. placeholder {0}: availableLegalLinks.map((link, index) => ( <Fragment key={link.href}> {index > 0 && ( <> {' '} <Trans>and</Trans>{' '} </> )} <Link to={link.href} target="_blank" rel="noopener noreferrer" className="text-documenso-700 duration-200 hover:opacity-70" > {link.label} </Link> </Fragment> ))
+#. placeholder {0}: availableLegalLinks.map((link, index) => ( <Fragment key={link.href}> {index > 0 && ( <> {' '} <Trans>and</Trans>{' '} </> )} <Link to={link.href} target="_blank" rel="noopener noreferrer" className="text-documenso-700 duration-200 hover:opacity-70 dark:text-documenso-400" > {link.label} </Link> </Fragment> ))
 #: apps/remix/app/components/forms/signup.tsx
 msgid "By proceeding, you agree to our {0}."
 msgstr ""
@@ -3122,6 +3116,11 @@ msgstr "客户端密钥为必填项"
 msgid "Close"
 msgstr "关闭"
 
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "Code not sent"
+msgstr ""
+
 #: apps/remix/app/components/general/document-signing/document-signing-page-view-v2.tsx
 msgid "Collapse sidebar"
 msgstr "折叠侧边栏"
@@ -3331,6 +3330,10 @@ msgstr "确认删除"
 msgid "Confirm email"
 msgstr "确认邮箱"
 
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "Confirm it’s you"
+msgstr ""
+
 #: apps/remix/app/components/forms/send-confirmation-email.tsx
 #: apps/remix/app/routes/_unauthenticated+/o.$orgUrl.signin.tsx
 msgid "Confirmation email sent"
@@ -3357,6 +3360,7 @@ msgstr ""
 msgid "Contact sales here"
 msgstr "在此联系销售"
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.support.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.support.tsx
 msgid "Contact us"
 msgstr "联系我们"
@@ -3415,6 +3419,10 @@ msgstr "继续签署文档。"
 msgid "Continue by viewing the document."
 msgstr "继续查看文档。"
 
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "Continue to final review"
+msgstr ""
+
 #: apps/remix/app/routes/_unauthenticated+/organisation.invite.$token.tsx
 msgid "Continue to login"
 msgstr "继续登录"
@@ -3434,6 +3442,10 @@ msgstr ""
 
 #: apps/remix/app/routes/embed+/auth+/popup.tsx
 msgid "Continue with Microsoft"
+msgstr ""
+
+#: apps/remix/app/components/forms/signin.tsx
+msgid "Continue with Plaqad"
 msgstr ""
 
 #: apps/remix/app/components/general/settings-upsell/sso-portal-upsell.tsx
@@ -3578,7 +3590,6 @@ msgstr "计数器已重置。"
 #: apps/remix/app/components/dialogs/organisation-create-dialog.tsx
 #: apps/remix/app/components/dialogs/organisation-group-create-dialog.tsx
 #: apps/remix/app/components/dialogs/webhook-create-dialog.tsx
-#: apps/remix/app/routes/_profile+/_layout.tsx
 msgid "Create"
 msgstr "创建"
 
@@ -3701,10 +3712,6 @@ msgstr "创建组"
 #: apps/remix/app/components/dialogs/folder-create-dialog.tsx
 msgid "Create New Folder"
 msgstr "创建新文件夹"
-
-#: apps/remix/app/routes/_profile+/_layout.tsx
-msgid "Create now"
-msgstr "立即创建"
 
 #: apps/remix/app/components/dialogs/template-direct-link-dialog.tsx
 msgid "Create one automatically"
@@ -4478,10 +4485,6 @@ msgstr "禁用直接链接签署后，任何人都将无法访问该链接。"
 msgid "Disabling the user results in the user not being able to use the account. It also disables all the related contents such as subscription, webhooks, teams, and API keys."
 msgstr "禁用用户后，该用户将无法再使用账户。与其相关的所有内容（如订阅、Webhook、团队和 API 密钥等）也会被禁用。"
 
-#: apps/remix/app/routes/_authenticated+/o.$orgUrl.support.tsx
-msgid "Discord"
-msgstr "Discord"
-
 #: apps/remix/app/components/dialogs/organisation-email-create-dialog.tsx
 #: apps/remix/app/components/dialogs/organisation-email-update-dialog.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains.$id.tsx
@@ -4953,7 +4956,6 @@ msgstr "文档"
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-upload-page.tsx
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
 #: apps/remix/app/components/general/use-admin-search-categories.ts
-#: apps/remix/app/components/general/user-profile-timur.tsx
 #: apps/remix/app/components/tables/admin-dashboard-users-table.tsx
 #: apps/remix/app/components/tables/admin-organisation-stats-table.tsx
 #: apps/remix/app/components/tables/organisation-insights-table.tsx
@@ -5772,6 +5774,10 @@ msgstr ""
 msgid "Enter Text"
 msgstr "输入文本"
 
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "Enter the code already sent"
+msgstr ""
+
 #: apps/remix/app/components/forms/2fa/two-factor-code-dialog.tsx
 msgid "Enter the code from your authenticator app to continue."
 msgstr ""
@@ -6057,7 +6063,7 @@ msgstr "于 {0} 到期"
 msgid "Expires in"
 msgstr ""
 
-#. placeholder {0}: DateTime.fromMillis(Math.max(millisecondsRemaining, 0)).toFormat('mm:ss')
+#. placeholder {0}: DateTime.fromMillis(millisecondsRemaining).toFormat('mm:ss')
 #: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
 msgid "Expires in {0}"
 msgstr "将在 {0} 后过期"
@@ -6697,10 +6703,6 @@ msgstr "你可以在此设置团队的偏好和默认值。"
 msgid "Here's how it works:"
 msgstr "操作方式如下："
 
-#: apps/remix/app/components/general/user-profile-timur.tsx
-msgid "Hey I’m Timur"
-msgstr "嗨，我是 Timur"
-
 #: packages/email/template-components/template-document-reminder.tsx
 msgid "Hi {recipientName},"
 msgstr "{recipientName}，您好："
@@ -6710,8 +6712,8 @@ msgid "Hi {userName},"
 msgstr "您好 {userName},"
 
 #: packages/email/template-components/template-access-auth-2fa.tsx
-msgid "Hi {userName}, you need to enter a verification code to complete the document \"{documentTitle}\"."
-msgstr "您好 {userName}，您需要输入验证码才能完成文档“{documentTitle}”。"
+msgid "Hi {userName}, use this code to confirm it's you for \"{documentTitle}\". You will still review and confirm the final action in Plaqad Sign. This code alone does not sign or approve the document."
+msgstr ""
 
 #: packages/email/templates/reset-password.tsx
 msgid "Hi, {userName} <0>({userEmail})</0>"
@@ -7180,10 +7182,6 @@ msgstr "日语"
 msgid "Join {organisationName} on Documenso"
 msgstr "加入 {organisationName}，使用 Plaqad Sign"
 
-#: apps/remix/app/routes/_authenticated+/o.$orgUrl.support.tsx
-msgid "Join our community on <0>Discord</0> for community support and discussion."
-msgstr "加入我们在<0>Discord</0>上的社区，以获取社区支持并参与讨论。"
-
 #: apps/remix/app/components/tables/organisation-insights-table.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/teams.$id.tsx
@@ -7380,10 +7378,6 @@ msgstr "许可证已同步"
 #: apps/remix/app/components/general/app-command-menu.tsx
 msgid "Light Mode"
 msgstr "浅色模式"
-
-#: apps/remix/app/routes/_profile+/_layout.tsx
-msgid "Like to have your own public profile with agreements?"
-msgstr "想拥有属于自己的公开协议页面吗？"
 
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
 msgid "Limit reached"
@@ -8527,6 +8521,10 @@ msgstr "或"
 msgid "Or continue with"
 msgstr "或者使用以下方式继续"
 
+#: apps/remix/app/components/forms/signin.tsx
+msgid "Or sign in with email"
+msgstr ""
+
 #: apps/remix/app/components/general/template/template-type.tsx
 #: apps/remix/app/components/general/unified-settings-sidebar-mobile.tsx
 #: apps/remix/app/components/general/unified-settings-sidebar-mobile.tsx
@@ -9018,10 +9016,6 @@ msgstr ""
 msgid "Pick an end date"
 msgstr ""
 
-#: apps/remix/app/components/general/user-profile-timur.tsx
-msgid "Pick any of the following agreements below and start signing to get started"
-msgstr "从下面任意一份协议开始签署，即可快速上手"
-
 #: apps/remix/app/components/general/folder/folder-card.tsx
 msgid "Pin"
 msgstr "固定"
@@ -9232,10 +9226,6 @@ msgstr "请选择一个 PDF 文件"
 msgid "Please select at least one member to add to the team."
 msgstr "请至少选择一名成员添加到团队。"
 
-#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
-msgid "Please select how you'd like to receive your verification code."
-msgstr "请选择您希望接收验证码的方式。"
-
 #: apps/remix/app/components/general/settings-upsell/branding-upsell.tsx
 #: apps/remix/app/components/general/settings-upsell/email-domains-upsell.tsx
 msgid "Please sign: Example.pdf"
@@ -9304,6 +9294,7 @@ msgstr "Y 轴位置："
 #: apps/remix/app/components/general/document-signing/document-signing-page-view-v2.tsx
 #: apps/remix/app/routes/embed+/v1+/multisign+/_index.tsx
 #: apps/remix/app/routes/embed+/v1+/multisign+/_index.tsx
+#: packages/email/template-components/template-footer.tsx
 msgid "Powered by"
 msgstr "技术支持："
 
@@ -10092,6 +10083,10 @@ msgstr "重新发送文档"
 msgid "Resend Envelope"
 msgstr "重新发送信封"
 
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "Resend in {resendSeconds}s"
+msgstr ""
+
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.general.tsx
 msgid "Resend verification"
 msgstr "重新发送验证"
@@ -10695,6 +10690,10 @@ msgstr "选择器"
 msgid "Send"
 msgstr "发送"
 
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "Send a 6-digit code to {maskedEmail}"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/email-transport-send-test-dialog.tsx
 msgid "Send a test email using this transport to verify the configuration."
 msgstr "使用此传输方式发送测试电子邮件以验证配置。"
@@ -10951,7 +10950,6 @@ msgstr ""
 #: apps/remix/app/components/general/document-signing/document-signing-signature-field.tsx
 #: apps/remix/app/components/general/document/document-page-view-button.tsx
 #: apps/remix/app/components/general/settings-upsell/branding-upsell.tsx
-#: apps/remix/app/components/general/user-profile-timur.tsx
 #: apps/remix/app/components/tables/documents-table-action-button.tsx
 #: apps/remix/app/components/tables/documents-table-action-dropdown.tsx
 #: apps/remix/app/components/tables/inbox-table.tsx
@@ -10985,13 +10983,10 @@ msgstr "签署文档"
 #: apps/remix/app/components/general/document-signing/document-signing-mobile-widget.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-page-view-v1.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-page-view-v2.tsx
+#: apps/remix/app/routes/_recipient+/_layout.tsx
 #: packages/email/template-components/template-document-reminder.tsx
 msgid "Sign Document"
 msgstr "签署文档"
-
-#: apps/remix/app/routes/_recipient+/_layout.tsx
-msgid "Sign Document - Documenso"
-msgstr "签署文档 - Plaqad Sign"
 
 #: apps/remix/app/components/embed/multisign/multi-sign-document-list.tsx
 msgid "Sign Documents"
@@ -11480,6 +11475,10 @@ msgstr "抱歉，我们未能下载证书。请稍后再试。"
 #: apps/remix/app/components/tables/team-members-table.tsx
 msgid "Source"
 msgstr "来源"
+
+#: apps/remix/app/components/general/plaqad-sign-footer.tsx
+msgid "Source code"
+msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.sso.tsx
 msgid "Space-separated list of domains. Leave empty to allow all domains."
@@ -12154,6 +12153,10 @@ msgstr "感谢你的反馈，我们已将此发件人标记为待审核。如果
 msgid "Thank you for using Documenso to perform your electronic document signing. The purpose of this disclosure is to inform you about the process, legality, and your rights regarding the use of electronic signatures on our platform. By opting to use an electronic signature, you are agreeing to the terms and conditions outlined below."
 msgstr "感谢你使用 Plaqad Sign 进行电子文档签署。本披露旨在向你说明在我们平台上使用电子签名的流程、合法性以及你的权利。选择使用电子签名，即表示你同意以下条款和条件。"
 
+#: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
+msgid "That code is incorrect or has expired. Check your code or request a new one. Your document entries are kept."
+msgstr ""
+
 #: packages/email/template-components/template-forgot-password.tsx
 msgid "That's okay, it happens! Click the button below to reset your password."
 msgstr "没关系，会有这种情况！点击下方按钮重置您的密码。"
@@ -12731,6 +12734,10 @@ msgstr "根据文档大小，这可能需要一到两分钟。"
 msgid "This claim is locked and cannot be deleted."
 msgstr "此声明已锁定，无法删除。"
 
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "This code has expired. Request a new code below. Your document entries are kept."
+msgstr ""
+
 #: apps/remix/app/components/general/analytics/analytics-query-error.tsx
 msgid "This data could not be loaded."
 msgstr ""
@@ -12844,6 +12851,10 @@ msgstr "此文档正在使用旧版字段插入方式，我们建议使用新的
 
 #: apps/remix/app/components/embed/embed-csc-authentication-required.tsx
 msgid "This document requires a qualified electronic signature. Sign in with your signing provider to continue."
+msgstr ""
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "This document requires a separate identity check. Your document and entries stay here; you will still review and confirm the final action."
 msgstr ""
 
 #: apps/remix/app/components/general/envelope-signing/envelope-signing-complete-dialog.tsx
@@ -13527,6 +13538,7 @@ msgstr ""
 
 #: apps/remix/app/components/forms/signin.tsx
 #: apps/remix/app/components/forms/signin.tsx
+#: apps/remix/app/components/forms/signin.tsx
 msgid "Unable to sign in"
 msgstr "无法登录"
 
@@ -14014,10 +14026,6 @@ msgstr "未找到用户。"
 msgid "User Organisations"
 msgstr "用户组织"
 
-#: apps/remix/app/components/forms/signup.tsx
-msgid "User profiles are here!"
-msgstr "用户资料来了！"
-
 #: apps/remix/app/components/forms/email-transport-form.tsx
 msgid "Username"
 msgstr "用户名"
@@ -14048,6 +14056,10 @@ msgstr "验证失败"
 msgid "Value"
 msgstr "值"
 
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "Verification code"
+msgstr ""
+
 #: packages/email/template-components/template-access-auth-2fa.tsx
 msgid "Verification Code Required"
 msgstr "需要验证码"
@@ -14059,10 +14071,6 @@ msgstr "验证邮件已发送"
 #: apps/remix/app/components/general/verify-email-banner.tsx
 msgid "Verification email sent successfully."
 msgstr "验证邮件发送成功。"
-
-#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
-msgid "Verify & Complete"
-msgstr "验证并完成"
 
 #: apps/remix/app/components/dialogs/organisation-email-domain-records-dialog.tsx
 msgid "Verify Domain"
@@ -14254,10 +14262,6 @@ msgstr "查看组织模板"
 msgid "View owner"
 msgstr "查看所有者"
 
-#: packages/email/template-components/template-document-self-signed.tsx
-msgid "View plans"
-msgstr "查看套餐"
-
 #: apps/remix/app/components/forms/2fa/view-recovery-codes-dialog.tsx
 #: apps/remix/app/components/forms/2fa/view-recovery-codes-dialog.tsx
 msgid "View Recovery Codes"
@@ -14343,15 +14347,6 @@ msgstr "正在等待其他人签署"
 msgid "Waiting for Your Turn"
 msgstr "正在等待你的顺序"
 
-#: apps/remix/app/routes/_recipient+/sign.$token+/_index.tsx
-#: apps/remix/app/routes/_recipient+/sign.$token+/_index.tsx
-msgid "Want to send slick signing links like this one? <0>Check out Documenso</0>."
-msgstr "想要发送像这样顺畅好用的签署链接吗？<0>来了解一下 Documenso</0>。"
-
-#: apps/remix/app/routes/_profile+/_layout.tsx
-msgid "Want your own public profile?"
-msgstr "想拥有自己的公开资料吗？"
-
 #: apps/remix/app/components/dialogs/email-transport-delete-dialog.tsx
 msgid "Warning, this email transport is currently being used by:"
 msgstr "警告，此电子邮件传输当前正被以下主体使用："
@@ -14403,6 +14398,14 @@ msgstr "我们现在无法启用 AI 功能。请重试。"
 #: apps/remix/app/components/dialogs/admin-team-member-delete-dialog.tsx
 msgid "We couldn't remove this member. Please try again later."
 msgstr "我们无法移除该成员。请稍后重试。"
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "We couldn't resend the code. Wait a minute and try again. Your document is unchanged."
+msgstr ""
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "We couldn't send a code. Wait a minute and try again. If this continues, contact the sender."
+msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.groups.$id.tsx
 msgid "We couldn't update the group. Please try again."
@@ -14539,11 +14542,6 @@ msgstr "尝试将此模板从资料中移除时出现未知错误。请稍后再
 msgid "We encountered an unknown error while attempting to remove this user. Please try again later."
 msgstr "尝试移除此用户时出现未知错误。请稍后再试。"
 
-#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
-#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
-msgid "We encountered an unknown error while attempting to request the two-factor authentication code. Please try again later."
-msgstr "在尝试请求双重身份验证码时遇到未知错误。请稍后重试。"
-
 #: apps/remix/app/components/forms/reset-password.tsx
 msgid "We encountered an unknown error while attempting to reset your password. Please try again later."
 msgstr "尝试重置密码时出现未知错误。请稍后再试。"
@@ -14675,6 +14673,10 @@ msgstr "我们未能将你的公开资料设置为公开。请重试。"
 msgid "We were unable to setup two-factor authentication for your account. Please ensure that you have entered your code correctly and try again."
 msgstr "我们未能为你的账号设置双重验证。请确保你正确输入验证码后再试。"
 
+#: apps/remix/app/routes/_unauthenticated+/signin.tsx
+msgid "We were unable to sign you in. Please try again."
+msgstr ""
+
 #: apps/remix/app/routes/embed+/auth+/popup.tsx
 msgid "We were unable to start the sign in flow. Close this window and try again."
 msgstr ""
@@ -14744,6 +14746,7 @@ msgid "We won't send anything to notify recipients."
 msgstr "我们不会发送任何通知给收件人。"
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.support.tsx
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.support.tsx
 msgid "We'll get back to you as soon as possible via email."
 msgstr "我们会尽快通过电子邮件回复您。"
 
@@ -14754,10 +14757,6 @@ msgstr "我们将扫描您的文档，以查找签名行、文本输入、复选
 #: apps/remix/app/components/dialogs/ai-recipient-detection-dialog.tsx
 msgid "We'll scan your document to find signature fields and identify who needs to sign. Detected recipients will be suggested for you to review."
 msgstr "我们将扫描您的文档，以查找签名字段并识别谁需要签名。检测到的收件人将作为建议供您审核。"
-
-#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
-msgid "We'll send a 6-digit code to your email"
-msgstr "我们会向您的邮箱发送一个 6 位数验证码"
 
 #: apps/remix/app/components/tables/documents-table-empty-state.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates._index.tsx
@@ -14785,8 +14784,8 @@ msgid "We've noticed email sending activity on your account that exceeds the fai
 msgstr "我们注意到您账号中的邮件发送活动已超出当前套餐的合理使用限制。为谨慎起见，在审核完成之前，新邮件活动已被暂时暂停。"
 
 #: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
-msgid "We've sent a 6-digit verification code to your email. Please enter it below to complete the document."
-msgstr "我们已向您的邮箱发送了一个 6 位数验证码。请在下方输入以完成文档。"
+msgid "We've sent a 6-digit code to {maskedEmail}. Enter it to continue to the final review. Entering a code does not sign or approve this document."
+msgstr ""
 
 #: apps/remix/app/components/general/verify-email-banner.tsx
 msgid "We've sent a confirmation email to <0>{email}</0>. Please check your inbox and click the link in the email to verify your account."
@@ -14915,10 +14914,6 @@ msgstr "当你使用我们的平台在文档上加盖电子签名时，即表示
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.sso.tsx
 msgid "Whether to enable the SSO portal for your organisation"
 msgstr "是否为您的组织启用 SSO 门户"
-
-#: apps/remix/app/routes/_profile+/p.$url.tsx
-msgid "While waiting for them to do so you can create your own Documenso account and get started with document signing right away."
-msgstr "在等待对方操作期间，你可以创建自己的 Plaqad Sign 账号，立即开始使用文档签署功能。"
 
 #: apps/remix/app/components/dialogs/organisation-create-dialog.tsx
 msgid "Whitelabeling, unlimited members and more"
@@ -15216,6 +15211,10 @@ msgstr "你可以在此管理你的电子邮件偏好。"
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-page.tsx
 msgid "You can only detect fields in draft envelopes"
 msgstr "您只能在草稿信封中检测字段"
+
+#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+msgid "You can request another code in {resendSeconds}s."
+msgstr ""
 
 #: packages/email/templates/confirm-team-email.tsx
 msgid "You can revoke access at any time in your team settings on Documenso <0>here</0>."
@@ -15887,6 +15886,10 @@ msgstr "您针对模板“{templateName}”的批量发送操作已完成。"
 msgid "Your certificate preferences have been updated"
 msgstr ""
 
+#: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
+msgid "Your code will be checked when you confirm below. Review the document and disclosure before completing this action."
+msgstr ""
+
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.billing.tsx
 msgid "Your current {currentProductName} plan is past due. Please update your payment information."
 msgstr "您当前的 {currentProductName} 套餐已逾期。请更新您的支付信息。"
@@ -15982,6 +15985,10 @@ msgstr "您的文档将通过不保留您数据的 AI 服务进行安全处理�
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.document.tsx
 msgid "Your document preferences have been updated"
 msgstr "您的文档偏好设置已更新"
+
+#: packages/lib/server-only/2fa/email/send-2fa-token-email.ts
+msgid "Your document verification code"
+msgstr ""
 
 #: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
 msgid "Your Email"
@@ -16156,6 +16163,10 @@ msgstr ""
 msgid "Your remote signature was applied"
 msgstr "您的远程签名已应用"
 
+#: apps/remix/app/components/forms/signin.tsx
+msgid "Your Sign account has two-factor authentication enabled. Sign in with your email/password or passkey instead."
+msgstr ""
+
 #: apps/remix/app/components/general/document-signing/csc-recipient-signing-in-progress-page.tsx
 #: apps/remix/app/components/general/envelope-signing/envelope-signing-csc-status.tsx
 msgid "Your signing authorisation expired before the signature could be applied. Please reauthorise to retry."
@@ -16235,10 +16246,6 @@ msgstr "你的模板已成功保存。"
 msgid "Your token has expired!"
 msgstr "你的令牌已过期！"
 
-#: packages/lib/server-only/2fa/email/send-2fa-token-email.ts
-msgid "Your two-factor authentication code"
-msgstr "您的双重身份验证码"
-
 #: packages/email/templates/access-auth-2fa.tsx
 msgid "Your verification code is {code}"
 msgstr "您的验证码是 {code}"
@@ -16246,6 +16253,10 @@ msgstr "您的验证码是 {code}"
 #: packages/email/template-components/template-access-auth-2fa.tsx
 msgid "Your verification code:"
 msgstr "您的验证码："
+
+#: apps/remix/app/components/forms/signin.tsx
+msgid "Your work email is not enabled for Plaqad Sign. Ask your administrator to enable your work email, then try again."
+msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.sso.tsx
 msgid "your-domain.com another-domain.com"
@@ -16259,72 +16270,4 @@ msgstr ""
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "Zoom out"
-msgstr ""
-
-#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
-msgid "We couldn't send a code. Wait a minute and try again. If this continues, contact the sender."
-msgstr ""
-
-#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
-msgid "Code not sent"
-msgstr ""
-
-#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
-msgid "We couldn't resend the code. Wait a minute and try again. Your document is unchanged."
-msgstr ""
-
-#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
-msgid "Confirm it’s you"
-msgstr ""
-
-#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
-msgid "This document requires a separate identity check. Your document and entries stay here; you will still review and confirm the final action."
-msgstr ""
-
-#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
-msgid "Send a 6-digit code to {maskedEmail}"
-msgstr ""
-
-#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
-msgid "You can request another code in {resendSeconds}s."
-msgstr ""
-
-#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
-msgid "Enter the code already sent"
-msgstr ""
-
-#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
-msgid "We've sent a 6-digit code to {maskedEmail}. Enter it to continue to the final review. Entering a code does not sign or approve this document."
-msgstr ""
-
-#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
-msgid "Verification code"
-msgstr ""
-
-#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
-msgid "This code has expired. Request a new code below. Your document entries are kept."
-msgstr ""
-
-#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
-msgid "Continue to final review"
-msgstr ""
-
-#: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
-msgid "Resend in {resendSeconds}s"
-msgstr ""
-
-#: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
-msgid "That code is incorrect or has expired. Check your code or request a new one. Your document entries are kept."
-msgstr ""
-
-#: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
-msgid "Your code will be checked when you confirm below. Review the document and disclosure before completing this action."
-msgstr ""
-
-#: packages/lib/server-only/2fa/email/send-2fa-token-email.ts
-msgid "Your document verification code"
-msgstr ""
-
-#: packages/email/template-components/template-access-auth-2fa.tsx
-msgid "Hi {userName}, use this code to confirm it's you for \"{documentTitle}\". You will still review and confirm the final action in Plaqad Sign. This code alone does not sign or approve the document."
 msgstr ""

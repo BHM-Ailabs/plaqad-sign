@@ -188,7 +188,9 @@ export const DocumentSigningCompleteDialog = ({
         // This was a 2FA validation failure - show the 2FA dialog again with error
         form.setValue('accessAuthOptions', undefined);
 
-        setTwoFactorValidationError(t`That code is incorrect or has expired. Check your code or request a new one. Your document entries are kept.`);
+        setTwoFactorValidationError(
+          t`That code is incorrect or has expired. Check your code or request a new one. Your document entries are kept.`,
+        );
         setShowTwoFactorForm(true);
 
         return;
@@ -392,7 +394,10 @@ export const DocumentSigningCompleteDialog = ({
 
                   {form.watch('accessAuthOptions') && (
                     <p role="status" className="mb-4 text-muted-foreground text-sm">
-                      <Trans>Your code will be checked when you confirm below. Review the document and disclosure before completing this action.</Trans>
+                      <Trans>
+                        Your code will be checked when you confirm below. Review the document and disclosure before
+                        completing this action.
+                      </Trans>
                     </p>
                   )}
                   <DocumentSigningDisclosure />

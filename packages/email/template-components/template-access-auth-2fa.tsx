@@ -30,7 +30,8 @@ export const TemplateAccessAuth2FA = ({
 
         <Text className="mt-2 text-center text-foreground">
           <Trans>
-            Hi {userName}, use this code to confirm it's you for "{documentTitle}". You will still review and confirm the final action in Plaqad Sign. This code alone does not sign or approve the document.
+            Hi {userName}, use this code to confirm it's you for "{documentTitle}". You will still review and confirm
+            the final action in Plaqad Sign. This code alone does not sign or approve the document.
           </Trans>
         </Text>
 

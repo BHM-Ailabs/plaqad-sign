@@ -25,9 +25,9 @@ describe('deriveUserAuthMethods', () => {
       deriveUserAuthMethods({
         hasPassword: false,
         passkeyCount: 0,
-        accountProviders: ['google', 'microsoft', 'oidc'],
+        accountProviders: ['google', 'microsoft', 'oidc', 'plaqad'],
       }),
-    ).toEqual([UserAuthMethod.GOOGLE, UserAuthMethod.MICROSOFT, UserAuthMethod.OIDC]);
+    ).toEqual([UserAuthMethod.GOOGLE, UserAuthMethod.MICROSOFT, UserAuthMethod.OIDC, UserAuthMethod.PLAQAD]);
   });
 
   it('treats unknown providers as organisation SSO', () => {

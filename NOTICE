@@ -11,8 +11,11 @@ colours, page metadata, email presentation, default support address and PDF
 signature reason) and to add "Powered by Documenso" attribution and a link to
 this source code. Modified on 2026-12-02 to clarify recipient identity checks,
 retain signing context, add email-code recovery and require a separate final
-confirmation after code entry. Signing policy, sealing, audit, API and data
-handling remain unchanged. The modifications are licensed under AGPL-3.0.
+confirmation after code entry. Modified on 2026-12-04 to add verified Plaqad
+sign-in for administrator-provisioned accounts while preserving private
+registration and local document permissions. Signing policy, sealing, audit,
+document APIs and document storage remain unchanged. The modifications are
+licensed under AGPL-3.0.
 
 packages/ee is licensed separately under the Documenso Commercial License
 (packages/ee/LICENSE). Plaqad Sign does not enable or modify Enterprise Edition

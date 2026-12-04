@@ -90,7 +90,9 @@ export const AccessAuth2FAForm = ({ onSubmit, token, error }: AccessAuth2FAFormP
 
         setStep('code-input');
       } catch (error) {
-        const message = _(msg`We couldn't send a code. Wait a minute and try again. If this continues, contact the sender.`);
+        const message = _(
+          msg`We couldn't send a code. Wait a minute and try again. If this continues, contact the sender.`,
+        );
         setRequestError(message);
         toast({ title: _(msg`Code not sent`), description: message, variant: 'destructive' });
 
@@ -168,7 +170,10 @@ export const AccessAuth2FAForm = ({ onSubmit, token, error }: AccessAuth2FAFormP
               <Trans>Confirm it’s you</Trans>
             </h3>
             <p className="text-muted-foreground text-sm">
-              <Trans>This document requires a separate identity check. Your document and entries stay here; you will still review and confirm the final action.</Trans>
+              <Trans>
+                This document requires a separate identity check. Your document and entries stay here; you will still
+                review and confirm the final action.
+              </Trans>
             </p>
           </div>
 
@@ -190,9 +195,20 @@ export const AccessAuth2FAForm = ({ onSubmit, token, error }: AccessAuth2FAFormP
                 </div>
               </div>
             </Button>
-            {resendSeconds > 0 && <p role="status" className="text-muted-foreground text-sm"><Trans>You can request another code in {resendSeconds}s.</Trans></p>}
+            {resendSeconds > 0 && (
+              <p role="status" className="text-muted-foreground text-sm">
+                <Trans>You can request another code in {resendSeconds}s.</Trans>
+              </p>
+            )}
             {expiresAt && expiresAt.valueOf() > Date.now() && (
-              <Button type="button" variant="ghost" onClick={() => { setSelectedMethod('email'); setStep('code-input'); }}>
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => {
+                  setSelectedMethod('email');
+                  setStep('code-input');
+                }}
+              >
                 <Trans>Enter the code already sent</Trans>
               </Button>
             )}
@@ -223,7 +239,13 @@ export const AccessAuth2FAForm = ({ onSubmit, token, error }: AccessAuth2FAFormP
       {step === 'code-input' && (
         <div className="space-y-4">
           <div className="flex items-center gap-2">
-            <Button type="button" variant="ghost" size="sm" onClick={onGoBack} aria-label={_(msg`Choose verification method`)}>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={onGoBack}
+              aria-label={_(msg`Choose verification method`)}
+            >
               <ArrowLeftIcon className="h-4 w-4" />
             </Button>
 
@@ -235,7 +257,8 @@ export const AccessAuth2FAForm = ({ onSubmit, token, error }: AccessAuth2FAFormP
           <div className="text-muted-foreground text-sm">
             {selectedMethod === 'email' ? (
               <Trans>
-                We've sent a 6-digit code to {maskedEmail}. Enter it to continue to the final review. Entering a code does not sign or approve this document.
+                We've sent a 6-digit code to {maskedEmail}. Enter it to continue to the final review. Entering a code
+                does not sign or approve this document.
               </Trans>
             ) : (
               <Trans>Please open your authenticator app and enter the 6-digit code for this document.</Trans>
@@ -280,7 +303,9 @@ export const AccessAuth2FAForm = ({ onSubmit, token, error }: AccessAuth2FAFormP
                           })}
                         >
                           {millisecondsRemaining <= 0 ? (
-                            <Trans>This code has expired. Request a new code below. Your document entries are kept.</Trans>
+                            <Trans>
+                              This code has expired. Request a new code below. Your document entries are kept.
+                            </Trans>
                           ) : (
                             <Trans>Expires in {DateTime.fromMillis(millisecondsRemaining).toFormat('mm:ss')}</Trans>
                           )}
@@ -295,7 +320,10 @@ export const AccessAuth2FAForm = ({ onSubmit, token, error }: AccessAuth2FAFormP
                     type="submit"
                     form="access-auth-2fa-form"
                     className="w-full"
-                    disabled={!form.formState.isValid || (selectedMethod === 'email' && millisecondsRemaining !== null && millisecondsRemaining <= 0)}
+                    disabled={
+                      !form.formState.isValid ||
+                      (selectedMethod === 'email' && millisecondsRemaining !== null && millisecondsRemaining <= 0)
+                    }
                     loading={isRequesting2FAEmail || form.formState.isSubmitting}
                   >
                     <Trans>Continue to final review</Trans>

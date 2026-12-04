@@ -5,6 +5,8 @@ import {
   IS_MICROSOFT_SSO_ENABLED,
   IS_OIDC_AUTO_REDIRECT_DISABLED,
   IS_OIDC_SSO_ENABLED,
+  IS_PLAQAD_SSO_ENABLED,
+  isSigninDisabledGlobally,
   isSigninEnabledForProvider,
   isSignupEnabledForProvider,
   OIDC_PROVIDER_LABEL,
@@ -18,7 +20,7 @@ import { Loader2Icon } from 'lucide-react';
 import { useEffect } from 'react';
 import { Link, redirect, useSearchParams } from 'react-router';
 
-import { SignInForm } from '~/components/forms/signin';
+import { SIGNIN_ERROR_MESSAGES, SignInForm } from '~/components/forms/signin';
 import { SIGNUP_ERROR_MESSAGES } from '~/components/forms/signup';
 import { appMetaTags } from '~/utils/meta';
 
@@ -39,11 +41,16 @@ export async function loader({ request }: Route.LoaderArgs) {
   const isGoogleSSOEnabled = IS_GOOGLE_SSO_ENABLED && isSigninEnabledForProvider('google');
   const isMicrosoftSSOEnabled = IS_MICROSOFT_SSO_ENABLED && isSigninEnabledForProvider('microsoft');
   const isOIDCSSOEnabled = IS_OIDC_SSO_ENABLED && isSigninEnabledForProvider('oidc');
+  const isPlaqadSSOEnabled = IS_PLAQAD_SSO_ENABLED && !isSigninDisabledGlobally();
 
   // Automatically redirect to OIDC when it is the only enabled signin transport,
   // unless the redirect has been explicitly disabled via env.
   const isOIDCOnlyTransport =
-    isOIDCSSOEnabled && !isEmailPasswordSigninEnabled && !isGoogleSSOEnabled && !isMicrosoftSSOEnabled;
+    isOIDCSSOEnabled &&
+    !isEmailPasswordSigninEnabled &&
+    !isGoogleSSOEnabled &&
+    !isMicrosoftSSOEnabled &&
+    !isPlaqadSSOEnabled;
 
   const shouldAutoRedirectToOIDC = isOIDCOnlyTransport && !IS_OIDC_AUTO_REDIRECT_DISABLED;
 
@@ -68,6 +75,7 @@ export async function loader({ request }: Route.LoaderArgs) {
     isGoogleSSOEnabled,
     isMicrosoftSSOEnabled,
     isOIDCSSOEnabled,
+    isPlaqadSSOEnabled,
     isSignupEnabled,
     oidcProviderLabel,
     returnTo,
@@ -81,6 +89,7 @@ export default function SignIn({ loaderData }: Route.ComponentProps) {
     isGoogleSSOEnabled,
     isMicrosoftSSOEnabled,
     isOIDCSSOEnabled,
+    isPlaqadSSOEnabled,
     isSignupEnabled,
     oidcProviderLabel,
     returnTo,
@@ -92,7 +101,11 @@ export default function SignIn({ loaderData }: Route.ComponentProps) {
   const [searchParams] = useSearchParams();
 
   const errorParam = searchParams.get('error');
-  const signupError = errorParam ? SIGNUP_ERROR_MESSAGES[errorParam] : undefined;
+  const signInError = errorParam
+    ? (SIGNIN_ERROR_MESSAGES[errorParam] ??
+      SIGNUP_ERROR_MESSAGES[errorParam] ??
+      msg`We were unable to sign you in. Please try again.`)
+    : undefined;
 
   useEffect(() => {
     if (!shouldAutoRedirectToOIDC) {
@@ -118,9 +131,9 @@ export default function SignIn({ loaderData }: Route.ComponentProps) {
   return (
     <div className="w-screen max-w-lg px-4">
       <div className="z-10 rounded-xl border border-border bg-neutral-100 p-6 dark:bg-background">
-        {signupError && (
+        {signInError && (
           <Alert variant="destructive" className="mb-4">
-            <AlertDescription>{_(signupError)}</AlertDescription>
+            <AlertDescription>{_(signInError)}</AlertDescription>
           </Alert>
         )}
 
@@ -138,6 +151,7 @@ export default function SignIn({ loaderData }: Route.ComponentProps) {
           isGoogleSSOEnabled={isGoogleSSOEnabled}
           isMicrosoftSSOEnabled={isMicrosoftSSOEnabled}
           isOIDCSSOEnabled={isOIDCSSOEnabled}
+          isPlaqadSSOEnabled={isPlaqadSSOEnabled}
           oidcProviderLabel={oidcProviderLabel}
           returnTo={returnTo}
         />

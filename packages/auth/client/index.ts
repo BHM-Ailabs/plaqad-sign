@@ -344,6 +344,22 @@ export class AuthClient {
     },
   };
 
+  public async signInWithPlaqad({ redirectPath }: { redirectPath?: string } = {}) {
+    const response = await this.client.oauth.authorize.plaqad.$post({
+      json: { redirectPath },
+    });
+
+    if (!response.ok) {
+      const error = await response.json();
+
+      throw AppError.parseError(error);
+    }
+
+    const data = await response.json();
+
+    window.location.href = data.redirectUrl;
+  }
+
   public google = {
     signIn: async ({ redirectPath }: { redirectPath?: string } = {}) => {
       const response = await this.client['oauth'].authorize.google.$post({

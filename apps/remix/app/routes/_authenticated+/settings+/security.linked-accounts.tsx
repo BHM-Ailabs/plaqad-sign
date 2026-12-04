@@ -1,4 +1,5 @@
 import { authClient } from '@documenso/auth/client';
+import { IDENTITY_PROVIDER_NAME } from '@documenso/lib/constants/auth';
 import { Button } from '@documenso/ui/primitives/button';
 import type { DataTableColumnDef } from '@documenso/ui/primitives/data-table';
 import { DataTable } from '@documenso/ui/primitives/data-table';
@@ -42,7 +43,7 @@ export default function SettingsSecurityLinkedAccounts() {
       {
         header: t`Provider`,
         accessorKey: 'provider',
-        cell: ({ row }) => row.original.provider,
+        cell: ({ row }) => IDENTITY_PROVIDER_NAME[row.original.provider.toUpperCase()] ?? row.original.provider,
       },
       {
         header: t`Linked At`,
@@ -53,7 +54,11 @@ export default function SettingsSecurityLinkedAccounts() {
       {
         id: 'actions',
         cell: ({ row }) => (
-          <AccountUnlinkDialog accountId={row.original.id} provider={row.original.provider} onSuccess={refetch} />
+          <AccountUnlinkDialog
+            accountId={row.original.id}
+            provider={IDENTITY_PROVIDER_NAME[row.original.provider.toUpperCase()] ?? row.original.provider}
+            onSuccess={refetch}
+          />
         ),
       },
     ] satisfies DataTableColumnDef<(typeof results)[number]>[];

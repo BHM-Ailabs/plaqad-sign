@@ -3,15 +3,17 @@ import { createDocumentAuthOptions } from '@documenso/lib/utils/document-auth';
 import { prisma } from '@documenso/prisma';
 import { seedPendingDocumentWithFullFields } from '@documenso/prisma/seed/documents';
 import { seedUser } from '@documenso/prisma/seed/users';
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, type Locator, type Page, test } from '@playwright/test';
 import { FieldType } from '@prisma/client';
 
 import { apiSignin } from '../fixtures/authentication';
 import { signSignaturePad } from '../fixtures/signature';
 
 async function requestEmail(page: Page, button: Locator) {
-  const responsePromise = page.waitForResponse((response) =>
-    response.url().includes('/api/trpc/document.accessAuth.request2FAEmail') && response.request().method() === 'POST',
+  const responsePromise = page.waitForResponse(
+    (response) =>
+      response.url().includes('/api/trpc/document.accessAuth.request2FAEmail') &&
+      response.request().method() === 'POST',
   );
   await button.click();
   const response = await responsePromise;
@@ -54,11 +56,16 @@ for (const viewer of ['anonymous', 'recipient', 'other-account'] as const) {
     const validCode = await generateTwoFactorTokenFromEmail({ envelopeId: recipient.envelopeId, email: signer.email });
     await input.fill(validCode === '000000' ? '111111' : '000000');
     await dialog.getByRole('button', { name: 'Continue to final review' }).click();
-    expect((await prisma.recipient.findUniqueOrThrow({ where: { id: recipient.id } })).signingStatus).toBe('NOT_SIGNED');
+    expect((await prisma.recipient.findUniqueOrThrow({ where: { id: recipient.id } })).signingStatus).toBe(
+      'NOT_SIGNED',
+    );
     await dialog.getByRole('button', { name: 'Sign', exact: true }).click();
     await expect(dialog.getByRole('alert')).toContainText('incorrect or has expired');
     await expect(input).toBeVisible();
-    const currentCode = await generateTwoFactorTokenFromEmail({ envelopeId: recipient.envelopeId, email: signer.email });
+    const currentCode = await generateTwoFactorTokenFromEmail({
+      envelopeId: recipient.envelopeId,
+      email: signer.email,
+    });
     if (viewer === 'anonymous') {
       await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
       await input.fill('');
@@ -71,7 +78,9 @@ for (const viewer of ['anonymous', 'recipient', 'other-account'] as const) {
     }
     await dialog.getByRole('button', { name: 'Continue to final review' }).click();
     await expect(dialog).toContainText('Your code will be checked when you confirm below');
-    expect((await prisma.recipient.findUniqueOrThrow({ where: { id: recipient.id } })).signingStatus).toBe('NOT_SIGNED');
+    expect((await prisma.recipient.findUniqueOrThrow({ where: { id: recipient.id } })).signingStatus).toBe(
+      'NOT_SIGNED',
+    );
     await dialog.getByRole('button', { name: 'Sign', exact: true }).click();
     await page.waitForURL(`/sign/${recipient.token}/complete`);
     expect((await prisma.recipient.findUniqueOrThrow({ where: { id: recipient.id } })).signingStatus).toBe('SIGNED');
@@ -82,8 +91,13 @@ test('expired email code offers resend without losing document fields', async ({
   const { user: owner, team } = await seedUser();
   const { user: signer } = await seedUser();
   const { recipients } = await seedPendingDocumentWithFullFields({
-    owner, teamId: team.id, recipients: [signer], fields: [FieldType.SIGNATURE],
-    updateDocumentOptions: { authOptions: createDocumentAuthOptions({ globalAccessAuth: ['TWO_FACTOR_AUTH'], globalActionAuth: [] }) },
+    owner,
+    teamId: team.id,
+    recipients: [signer],
+    fields: [FieldType.SIGNATURE],
+    updateDocumentOptions: {
+      authOptions: createDocumentAuthOptions({ globalAccessAuth: ['TWO_FACTOR_AUTH'], globalActionAuth: [] }),
+    },
   });
   const recipient = recipients[0];
   await page.clock.install();
