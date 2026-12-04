@@ -4,7 +4,8 @@ Plaqad Sign is Plaqad's electronic signing service. It is a modified build of
 [Documenso](https://github.com/documenso/documenso) Community Edition **v2.21.1**, distributed under the GNU Affero
 General Public License v3.0.
 
-Production runs at <https://sign.talent.plaqad.com>, where Plaqad Talent sends HR documents for signature.
+Production runs at <https://sign.plaqad.com>, where Plaqad Talent sends HR documents for signature. The former host
+`sign.talent.plaqad.com` redirects there.
 
 Production is hosted in the **ailabs-bhm** Railway workspace:
 [plaqad-sign](https://railway.com/project/445f0008-e256-4e5b-a28d-4746f9ed9090).
@@ -37,7 +38,7 @@ organisation/team membership separately. A central Plaqad account alone does not
 To enable **Continue with Plaqad**:
 
 1. Register Sign as a client in central Plaqad Auth with the exact redirect URI
-   `https://sign.talent.plaqad.com/api/auth/callback/plaqad` (or your Sign origin followed by
+   `https://sign.plaqad.com/api/auth/callback/plaqad` (or your Sign origin followed by
    `/api/auth/callback/plaqad`). Set `NEXT_PUBLIC_WEBAPP_URL` to that Sign origin.
 2. Configure server-only `NEXT_PRIVATE_PLAQAD_CLIENT_ID`, `NEXT_PRIVATE_PLAQAD_CLIENT_SECRET` and
    `NEXT_PRIVATE_PLAQAD_SERVICE_ID`. Use the central service's internal database ID, not a workspace ID or OAuth client ID.
