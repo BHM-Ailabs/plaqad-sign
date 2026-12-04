@@ -61,7 +61,7 @@ test('[DOCUMENT_AUTH]: should allow or deny access when required', async ({ page
 
     await page.goto(`/sign/${token}`);
     await expect(page.getByRole('heading', { name: 'Authentication required' })).toBeVisible();
-    await expect(page.getByRole('paragraph')).toContainText(email);
+    await expect(page.getByRole('paragraph').filter({ hasText: 'You need to be logged in as' })).toContainText(email);
   }
 
   await apiSignin({
@@ -83,7 +83,23 @@ test('[DOCUMENT_AUTH]: should allow or deny access when required', async ({ page
     // Recipient should still be denied.
     if (recipient.email !== recipientWithAccount.email) {
       await expect(page.getByRole('heading', { name: 'Authentication required' })).toBeVisible();
-      await expect(page.getByRole('paragraph')).toContainText(email);
+      await expect(page.getByRole('paragraph').filter({ hasText: 'You need to be logged in as' })).toContainText(email);
     }
   }
+});
+
+test('[DOCUMENT_AUTH]: required account login preserves the exact signing destination', async ({ page }) => {
+  const { user, team } = await seedUser();
+  const { user: recipientWithAccount } = await seedUser();
+  const document = await seedPendingDocument(user, team.id, [recipientWithAccount], {
+    createDocumentOptions: {
+      authOptions: createDocumentAuthOptions({ globalAccessAuth: ['ACCOUNT'], globalActionAuth: [] }),
+    },
+  });
+  const recipient = await prisma.recipient.findFirstOrThrow({ where: { envelopeId: document.id } });
+  const destination = `/sign/${recipient.token}?lang=en#document`;
+  await page.goto(destination);
+  await page.getByRole('button', { name: 'Login', exact: true }).click();
+  await page.waitForURL((url) => url.pathname === '/signin');
+  expect(new URL(page.url()).searchParams.get('returnTo')).toBe(destination);
 });

@@ -21,9 +21,10 @@ Plaqad changes include:
 - email presentation and default sender identity;
 - "Powered by Documenso" attribution and an in-product link to this source code;
 - default support address and PDF signature reason;
+- request-bound email-code guidance, resend recovery and a separate final signature confirmation after code entry;
 - native Plaqad sign-in for existing, administrator-provisioned Sign accounts.
 
-Document signing, sealing, audit evidence, the document API, webhooks and document storage are unchanged from upstream. This repository
+Signing policy, sealing, audit evidence, document APIs, webhooks and document storage remain unchanged. This repository
 is a fork of Documenso; the exact modifications are the commits on top of upstream tag `v2.21.1`
 (`git log v2.21.1..main`).
 
@@ -39,7 +40,7 @@ To enable **Continue with Plaqad**:
    `https://sign.talent.plaqad.com/api/auth/callback/plaqad` (or your Sign origin followed by
    `/api/auth/callback/plaqad`). Set `NEXT_PUBLIC_WEBAPP_URL` to that Sign origin.
 2. Configure server-only `NEXT_PRIVATE_PLAQAD_CLIENT_ID`, `NEXT_PRIVATE_PLAQAD_CLIENT_SECRET` and
-   `NEXT_PRIVATE_PLAQAD_SERVICE_ID`. The service ID is the central service/workspace ID assigned to this client.
+   `NEXT_PRIVATE_PLAQAD_SERVICE_ID`. Use the central service's internal database ID, not a workspace ID or OAuth client ID.
    `NEXT_PRIVATE_PLAQAD_AUTH_URL` defaults to `https://account-api.plaqad.com`.
    Never expose these settings through `NEXT_PUBLIC_*` variables.
 3. Use **Continue with Plaqad** on the normal sign-in page. The central account must have a verified email
@@ -62,8 +63,9 @@ links to its exact tag from the product footer through `PLAQAD_SIGN_SOURCE_URL` 
 
 ## Release
 
-1. Set `PLAQAD_SIGN_RELEASE` in `packages/lib/constants/plaqad-sign.ts` to the new tag, commit and push `main`.
-2. Tag that commit with the same name and push the tag.
+1. Set `PLAQAD_SIGN_RELEASE` in `packages/lib/constants/plaqad-sign.ts` to the new tag and merge the release
+   through a reviewed PR with required checks passing.
+2. Tag that approved commit with the same name and push the tag.
 3. From a clean checkout of the tag, authenticate to GHCR with package-write access, then build and push:
 
    ```sh
@@ -71,12 +73,17 @@ links to its exact tag from the product footer through `PLAQAD_SIGN_SOURCE_URL` 
      -t ghcr.io/bhm-ailabs/plaqad-sign:<tag> --push .
    ```
 
-4. Take a Railway database-volume backup. In the `plaqad-sign` service's source settings, pin
-   `ghcr.io/bhm-ailabs/plaqad-sign:<tag>@sha256:<digest>` and deploy. Private-image credentials live in
-   Railway's registry settings, never application variables or source control.
-5. Verify `/api/health`, `/api/certificate-status`, and the signed-in UI at the public URL.
-   Roll back to the preceding image only when its schema remains compatible; otherwise restore the
+4. Record the currently deployed Railway image digest for rollback and take a database-volume backup.
+   In the `plaqad-sign` service's source settings, pin
+   `ghcr.io/bhm-ailabs/plaqad-sign:<tag>@sha256:<digest>` and deploy. Change only the source image;
+   preserve database references, signing certificate, encryption keys and all other service settings.
+   Private-image credentials live in Railway's registry settings, never application variables or source control.
+5. Verify `/api/health`, `/api/certificate-status`, the signed-in UI and the exact source link at the public URL.
+   Roll back to the preceding Railway image only when its schema remains compatible; otherwise restore the
    matching database backup under a write freeze, following the Talent runbook.
+
+Fly's database is a frozen migration copy, not a live replica. Never switch traffic back to it after Railway
+has accepted writes.
 
 ## Upgrading Documenso
 
