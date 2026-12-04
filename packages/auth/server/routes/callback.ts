@@ -4,6 +4,7 @@ import { Hono } from 'hono';
 import { GoogleAuthOptions, MicrosoftAuthOptions, OidcAuthOptions } from '../config';
 import { handleOAuthCallbackUrl } from '../lib/utils/handle-oauth-callback-url';
 import { handleOAuthOrganisationCallbackUrl } from '../lib/utils/handle-oauth-organisation-callback-url';
+import { handlePlaqadCallback } from '../lib/utils/plaqad';
 import type { HonoAuthContext } from '../types/context';
 
 /**
@@ -11,6 +12,7 @@ import type { HonoAuthContext } from '../types/context';
  * backwards compatibility for self-hosters (since we used to use NextAuth).
  */
 export const callbackRoute = new Hono<HonoAuthContext>()
+  .get('/plaqad', handlePlaqadCallback)
   /**
    * OIDC callback verification.
    */

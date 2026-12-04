@@ -9,6 +9,7 @@ export const UserAuthMethod = {
   GOOGLE: 'GOOGLE',
   MICROSOFT: 'MICROSOFT',
   OIDC: 'OIDC',
+  PLAQAD: 'PLAQAD',
   ORGANISATION_SSO: 'ORGANISATION_SSO',
 } as const;
 

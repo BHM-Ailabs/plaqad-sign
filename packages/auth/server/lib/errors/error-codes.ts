@@ -11,6 +11,7 @@ export const AuthenticationErrorCode = {
   UnverifiedEmail: 'UNVERIFIED_EMAIL',
   NotFound: 'NOT_FOUND',
   NotSetup: 'NOT_SETUP',
+  PlaqadAccountNotProvisioned: 'PLAQAD_ACCOUNT_NOT_PROVISIONED',
 
   // InternalSeverError: 'INTERNAL_SEVER_ERROR',
   // TwoFactorAlreadyEnabled: 'TWO_FACTOR_ALREADY_ENABLED',

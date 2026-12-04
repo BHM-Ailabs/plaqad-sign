@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { GoogleAuthOptions, MicrosoftAuthOptions, OidcAuthOptions } from '../config';
 import { handleOAuthAuthorizeUrl } from '../lib/utils/handle-oauth-authorize-url';
 import { getOrganisationAuthenticationPortalOptions } from '../lib/utils/organisation-portal';
+import { handlePlaqadAuthorize } from '../lib/utils/plaqad';
 import type { HonoAuthContext } from '../types/context';
 
 const ZOAuthAuthorizeSchema = z.object({
@@ -12,6 +13,10 @@ const ZOAuthAuthorizeSchema = z.object({
 });
 
 export const oauthRoute = new Hono<HonoAuthContext>()
+  .post('/authorize/plaqad', sValidator('json', ZOAuthAuthorizeSchema), async (c) => {
+    const { redirectPath } = c.req.valid('json');
+    return handlePlaqadAuthorize(c, redirectPath);
+  })
   /**
    * Google authorize endpoint.
    */
