@@ -67,7 +67,9 @@ links to its exact tag from the product footer through `PLAQAD_SIGN_SOURCE_URL` 
 1. Set `PLAQAD_SIGN_RELEASE` in `packages/lib/constants/plaqad-sign.ts` to the new tag and merge the release
    through a reviewed PR with required checks passing.
 2. Tag that approved commit with the same name and push the tag.
-3. From a clean checkout of the tag, authenticate to GHCR with package-write access, then build and push:
+3. Run the **Release signing image** GitHub Action (`.github/workflows/release-image.yml`) with that tag. It checks
+   the tag against `PLAQAD_SIGN_RELEASE`, builds, pushes and prints the image digest. To build by hand instead, from a
+   clean checkout of the tag with GHCR package-write access:
 
    ```sh
    docker buildx build --platform linux/amd64 -f docker/Dockerfile \
