@@ -4,7 +4,7 @@ import { Dialog, DialogClose, DialogContent, DialogFooter } from '@documenso/ui/
 import type { MessageDescriptor } from '@lingui/core';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { motion } from 'framer-motion';
-import type { HTMLAttributes } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
 import { useState } from 'react';
 
 import { cn } from '../../lib/utils';
@@ -22,6 +22,11 @@ export type SignaturePadDialogProps = Omit<HTMLAttributes<HTMLCanvasElement>, 'o
   typedSignatureEnabled?: boolean;
   uploadSignatureEnabled?: boolean;
   drawSignatureEnabled?: boolean;
+  /**
+   * Rendered above the pad with the dialog's working signature. `onChange` replaces it and resets the pad to show
+   * the new value.
+   */
+  renderBeforePad?: (pad: { value: string; onChange: (value: string) => void }) => ReactNode;
 };
 
 export const SignaturePadDialog = ({
@@ -35,11 +40,15 @@ export const SignaturePadDialog = ({
   uploadSignatureEnabled,
   drawSignatureEnabled,
   dialogConfirmText,
+  renderBeforePad,
 }: SignaturePadDialogProps) => {
   const { i18n } = useLingui();
 
   const [showSignatureModal, setShowSignatureModal] = useState(false);
   const [signature, setSignature] = useState<string>(value ?? '');
+
+  // The pad reads its value only on mount.
+  const [padKey, setPadKey] = useState(0);
 
   const onOpenChange = (open: boolean) => {
     if (disabled) {
@@ -120,10 +129,19 @@ export const SignaturePadDialog = ({
 
       <Dialog open={showSignatureModal} onOpenChange={onOpenChange}>
         <DialogContent hideClose={true} className="p-6 pt-4">
+          {renderBeforePad?.({
+            value: signature,
+            onChange: (nextSignature) => {
+              setSignature(nextSignature);
+              setPadKey((key) => key + 1);
+            },
+          })}
+
           <SignaturePad
+            key={padKey}
             id="signature"
             fullName={fullName}
-            value={value}
+            value={signature}
             className={className}
             disabled={disabled}
             onChange={({ value }) => setSignature(value)}

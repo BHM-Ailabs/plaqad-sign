@@ -107,6 +107,25 @@ export const persistEmbedSignatureRateLimit = createRateLimit({
   window: '1m',
 });
 
+// ---- Saved signatures ----
+
+export const requestSavedSignatureUnlockRateLimit = createRateLimit({
+  action: 'saved-signature.request-unlock',
+  max: 5,
+  globalMax: 20,
+  window: '15m',
+});
+
+/**
+ * Bounds guessing of the emailed unlock code.
+ */
+export const unlockSavedSignaturesRateLimit = createRateLimit({
+  action: 'saved-signature.unlock',
+  max: 5,
+  globalMax: 20,
+  window: '15m',
+});
+
 // ---- Billing ----
 
 export const syncSubscriptionRateLimit = createRateLimit({

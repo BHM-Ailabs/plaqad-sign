@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { createCallable } from 'react-call';
 
 import { DocumentSigningDisclosure } from '../general/document-signing/document-signing-disclosure';
+import { SavedSignaturesPanel } from '../general/saved-signatures/saved-signatures-panel';
 
 export type SignFieldSignatureDialogProps = {
   initialSignature?: string;
@@ -19,6 +20,9 @@ export const SignFieldSignatureDialog = createCallable<SignFieldSignatureDialogP
   ({ call, fullName, typedSignatureEnabled, uploadSignatureEnabled, drawSignatureEnabled, initialSignature }) => {
     const [localSignature, setLocalSignature] = useState(initialSignature);
 
+    // The pad reads its value only on mount.
+    const [padKey, setPadKey] = useState(0);
+
     return (
       <Dialog open={true} onOpenChange={(value) => (!value ? call.end(null) : null)}>
         <DialogContent position="center">
@@ -29,7 +33,19 @@ export const SignFieldSignatureDialog = createCallable<SignFieldSignatureDialogP
               </DialogTitle>
             </DialogHeader>
 
+            <SavedSignaturesPanel
+              value={localSignature ?? ''}
+              onSelect={(signature) => {
+                setLocalSignature(signature);
+                setPadKey((key) => key + 1);
+              }}
+              typedSignatureEnabled={typedSignatureEnabled}
+              uploadSignatureEnabled={uploadSignatureEnabled}
+              drawSignatureEnabled={drawSignatureEnabled}
+            />
+
             <SignaturePad
+              key={padKey}
               fullName={fullName}
               value={localSignature ?? ''}
               onChange={({ value }) => setLocalSignature(value)}

@@ -416,6 +416,7 @@ msgid "{draftDays, plural, one {# day} other {# days}}"
 msgstr ""
 
 #: packages/email/template-components/template-access-auth-2fa.tsx
+#: packages/email/template-components/template-saved-signature-unlock.tsx
 msgid "{expiresInMinutes, plural, one {This code will expire in # minute.} other {This code will expire in # minutes.}}"
 msgstr "{expiresInMinutes, plural, other {このコードは # 分後に有効期限が切れます。}}"
 
@@ -4252,6 +4253,11 @@ msgstr "組織メンバーを削除"
 msgid "Delete passkey"
 msgstr "パスキーを削除"
 
+#. placeholder {0}: index + 1
+#: apps/remix/app/components/general/saved-signatures/saved-signatures-panel.tsx
+msgid "Delete saved signature {0}"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/claim-delete-dialog.tsx
 msgid "Delete Subscription Claim"
 msgstr "サブスクリプションクレームを削除"
@@ -5463,6 +5469,10 @@ msgstr "メールドメインを同期しました"
 msgid "Email is required"
 msgstr "メールは必須です"
 
+#: apps/remix/app/components/general/saved-signatures/saved-signatures-unlock.tsx
+msgid "Email me a code"
+msgstr ""
+
 #: packages/ui/primitives/template-flow/add-template-settings.tsx
 msgid "Email Options"
 msgstr "メールオプション"
@@ -5773,6 +5783,10 @@ msgstr ""
 #: apps/remix/app/components/dialogs/sign-field-text-dialog.tsx
 msgid "Enter Text"
 msgstr "テキストを入力してください"
+
+#: apps/remix/app/components/general/saved-signatures/saved-signatures-unlock.tsx
+msgid "Enter the 6-digit code we sent to {email}."
+msgstr ""
 
 #: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
 msgid "Enter the code already sent"
@@ -6711,6 +6725,10 @@ msgstr "{recipientName} 様"
 msgid "Hi {userName},"
 msgstr "{userName} さん、こんにちは。"
 
+#: packages/email/template-components/template-saved-signature-unlock.tsx
+msgid "Hi {userName}, enter this code on the signing page to use your saved signatures on this device."
+msgstr ""
+
 #: packages/email/template-components/template-access-auth-2fa.tsx
 msgid "Hi {userName}, use this code to confirm it's you for \"{documentTitle}\". You will still review and confirm the final action in Plaqad Sign. This code alone does not sign or approve the document."
 msgstr ""
@@ -6846,6 +6864,10 @@ msgstr "このメールに心当たりがない場合、またはスパムだと
 #: packages/email/template-components/template-admin-user-created.tsx
 msgid "If you didn't expect this account or have any questions, please <0>contact support</0>."
 msgstr "このアカウントに覚えがない場合やご不明な点がある場合は、<0>サポートにお問い合わせください</0>。"
+
+#: packages/email/template-components/template-saved-signature-unlock.tsx
+msgid "If you didn't request this code, you can safely ignore this email. Nobody can see or change your saved signatures without it."
+msgstr ""
 
 #: packages/email/template-components/template-access-auth-2fa.tsx
 msgid "If you didn't request this verification code, you can safely ignore this email."
@@ -7468,6 +7490,10 @@ msgstr "読み込み中..."
 #: apps/remix/app/components/forms/document-preferences-form.tsx
 msgid "Local timezone"
 msgstr "ローカルタイムゾーン"
+
+#: apps/remix/app/components/general/saved-signatures/saved-signatures-panel.tsx
+msgid "Lock on this device"
+msgstr ""
 
 #: apps/remix/app/components/general/direct-template/direct-template-signing-auth-page.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-auth-account.tsx
@@ -8333,6 +8359,10 @@ msgstr "サポートされていません"
 #: apps/remix/app/components/tables/documents-table-empty-state.tsx
 msgid "Nothing cancelled"
 msgstr "取り消された文書はありません"
+
+#: apps/remix/app/components/general/saved-signatures/saved-signatures-panel.tsx
+msgid "Nothing saved yet. Create a signature below, then save it to reuse it on future documents."
+msgstr ""
 
 #: apps/remix/app/components/tables/documents-table-empty-state.tsx
 #: apps/remix/app/components/tables/documents-table-empty-state.tsx
@@ -10066,6 +10096,7 @@ msgid "Resend"
 msgstr "再送"
 
 #: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
+#: apps/remix/app/components/general/saved-signatures/saved-signatures-unlock.tsx
 msgid "Resend code"
 msgstr "コードを再送信"
 
@@ -10223,6 +10254,10 @@ msgstr "サインイン画面に戻る"
 msgid "Return to templates"
 msgstr "テンプレート一覧に戻る"
 
+#: apps/remix/app/components/general/saved-signatures/saved-signatures-unlock.tsx
+msgid "Reuse signatures you saved before, or save this one for future documents. We'll email a code to {email} to confirm it's you."
+msgstr ""
+
 #: packages/email/templates/organisation-account-link-confirmation.tsx
 msgid "Review request"
 msgstr "リクエストを確認"
@@ -10295,6 +10330,10 @@ msgstr "ページあたりの行数"
 msgid "Save"
 msgstr "保存"
 
+#: apps/remix/app/components/general/saved-signatures/saved-signatures-panel.tsx
+msgid "Save as new"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/envelope-save-as-template-dialog.tsx
 #: apps/remix/app/components/dialogs/envelope-save-as-template-dialog.tsx
 #: apps/remix/app/components/general/document/document-page-view-dropdown.tsx
@@ -10318,6 +10357,15 @@ msgstr "保存に失敗しました"
 #: packages/ui/primitives/template-flow/add-template-fields.tsx
 msgid "Save Template"
 msgstr "テンプレートを保存"
+
+#: apps/remix/app/components/general/saved-signatures/saved-signatures-panel.tsx
+#: apps/remix/app/components/general/saved-signatures/saved-signatures-panel.tsx
+msgid "Saved signatures"
+msgstr ""
+
+#: apps/remix/app/components/general/saved-signatures/saved-signatures-unlock.tsx
+msgid "Saved signatures code"
+msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/admin+/unsealed-documents._index.tsx
 msgid "Seal job triggered"
@@ -11350,6 +11398,7 @@ msgstr "一部の署名者に署名フィールドが割り当てられていま
 #: apps/remix/app/components/general/organisations/organisation-billing-portal-button.tsx
 #: apps/remix/app/components/general/organisations/organisation-invitations.tsx
 #: apps/remix/app/components/general/organisations/organisation-invitations.tsx
+#: apps/remix/app/components/general/saved-signatures/saved-signatures-panel.tsx
 #: apps/remix/app/components/general/teams/team-email-usage.tsx
 #: apps/remix/app/components/general/webhook-logs-sheet.tsx
 #: apps/remix/app/components/tables/organisation-member-invites-table.tsx
@@ -12184,6 +12233,10 @@ msgstr "受信者が署名フィールドに署名する際に必要な認証方
 #: packages/ui/components/document/document-global-auth-access-select.tsx
 msgid "The authentication methods required for recipients to view the document."
 msgstr "受信者がドキュメントを閲覧する際に必要な認証方法です。"
+
+#: apps/remix/app/components/general/saved-signatures/saved-signatures-unlock.tsx
+msgid "The code is incorrect or has expired."
+msgstr ""
 
 #: apps/remix/app/components/general/admin-site-banner-section.tsx
 msgid "The content to show in the banner, HTML is allowed"
@@ -13029,6 +13082,10 @@ msgstr "このテンプレートは複製されます。"
 msgid "This token is invalid or has expired. Please contact your team for a new invitation."
 msgstr "このトークンは無効か有効期限が切れています。チームに連絡して、新しい招待を受け取ってください。"
 
+#: apps/remix/app/components/general/saved-signatures/saved-signatures-panel.tsx
+msgid "This type of signature is not accepted for this document"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/team-create-dialog.tsx
 #: apps/remix/app/components/forms/organisation-update-form.tsx
 #: apps/remix/app/components/forms/team-update-form.tsx
@@ -13299,6 +13356,14 @@ msgstr "トークンの有効期限が切れています。もう一度お試し
 #: apps/remix/app/routes/embed+/v2+/authoring+/_layout.tsx
 msgid "Token Not Found"
 msgstr "トークンが見つかりません"
+
+#: apps/remix/app/components/general/saved-signatures/saved-signatures-unlock.tsx
+msgid "Too many attempts. Please try again later."
+msgstr ""
+
+#: apps/remix/app/components/general/saved-signatures/saved-signatures-unlock.tsx
+msgid "Too many codes requested. Please try again later."
+msgstr ""
 
 #: apps/remix/app/utils/toast-error-messages.ts
 msgid "Too many recipients"
@@ -13619,6 +13684,10 @@ msgstr "ドキュメント無制限、API など"
 msgid "Unlink"
 msgstr "リンク解除"
 
+#: apps/remix/app/components/general/saved-signatures/saved-signatures-unlock.tsx
+msgid "Unlock"
+msgstr ""
+
 #: apps/remix/app/components/general/settings-upsell/branding-upsell.tsx
 msgid "Unlock Branding Preferences"
 msgstr ""
@@ -13629,6 +13698,10 @@ msgstr ""
 
 #: apps/remix/app/components/general/settings-upsell/sso-portal-upsell.tsx
 msgid "Unlock the Organisation SSO Portal"
+msgstr ""
+
+#: packages/email/template-components/template-saved-signature-unlock.tsx
+msgid "Unlock your saved signatures"
 msgstr ""
 
 #: apps/remix/app/components/general/folder/folder-card.tsx
@@ -13739,6 +13812,10 @@ msgstr "受信者を更新"
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "Update role"
 msgstr "役割を更新"
+
+#: apps/remix/app/components/general/saved-signatures/saved-signatures-panel.tsx
+msgid "Update selected"
+msgstr ""
 
 #: apps/remix/app/components/dialogs/claim-update-dialog.tsx
 msgid "Update Subscription Claim"
@@ -13960,6 +14037,11 @@ msgstr "認証アプリを使用"
 #: apps/remix/app/components/forms/signin.tsx
 msgid "Use Backup Code"
 msgstr "バックアップコードを使用"
+
+#. placeholder {0}: index + 1
+#: apps/remix/app/components/general/saved-signatures/saved-signatures-panel.tsx
+msgid "Use saved signature {0}"
+msgstr ""
 
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-header.tsx
@@ -14377,6 +14459,18 @@ msgstr "現在、このパスキーは削除できません。後でもう一度
 #: apps/remix/app/components/tables/settings-security-passkey-table-actions.tsx
 msgid "We are unable to update this passkey at the moment. Please try again later."
 msgstr "現在、このパスキーは更新できません。後でもう一度お試しください。"
+
+#: apps/remix/app/components/general/saved-signatures/saved-signatures-unlock.tsx
+msgid "We could not send the code. Please try again."
+msgstr ""
+
+#: apps/remix/app/components/general/saved-signatures/saved-signatures-unlock.tsx
+msgid "We could not unlock your saved signatures. Please try again."
+msgstr ""
+
+#: apps/remix/app/components/general/saved-signatures/saved-signatures-panel.tsx
+msgid "We could not update your saved signatures. Please try again."
+msgstr ""
 
 #: apps/remix/app/components/general/app-command-menu.tsx
 msgid "We couldn’t complete the search. Try again."
@@ -15220,6 +15314,10 @@ msgstr ""
 msgid "You can revoke access at any time in your team settings on Documenso <0>here</0>."
 msgstr "Plaqad Sign のチーム設定から、いつでもアクセス権を取り消すことができます。<0>こちら</0>。"
 
+#: apps/remix/app/components/general/saved-signatures/saved-signatures-panel.tsx
+msgid "You can save up to {SAVED_SIGNATURES_LIMIT} signatures. Delete one to save another."
+msgstr ""
+
 #: apps/remix/app/components/forms/public-profile-form.tsx
 msgid "You can update the profile URL by updating the team URL in the general settings page."
 msgstr "チーム URL を一般設定ページで更新すると、プロフィール URL も更新されます。"
@@ -15886,6 +15984,10 @@ msgstr "テンプレート「{templateName}」の一括送信が完了しまし�
 msgid "Your certificate preferences have been updated"
 msgstr ""
 
+#: packages/lib/server-only/saved-signature/send-saved-signature-unlock-email.ts
+msgid "Your code to unlock saved signatures"
+msgstr ""
+
 #: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
 msgid "Your code will be checked when you confirm below. Review the document and disclosure before completing this action."
 msgstr ""
@@ -16247,10 +16349,12 @@ msgid "Your token has expired!"
 msgstr "トークンの有効期限が切れています。"
 
 #: packages/email/templates/access-auth-2fa.tsx
+#: packages/email/templates/saved-signature-unlock.tsx
 msgid "Your verification code is {code}"
 msgstr "認証コード: {code}"
 
 #: packages/email/template-components/template-access-auth-2fa.tsx
+#: packages/email/template-components/template-saved-signature-unlock.tsx
 msgid "Your verification code:"
 msgstr "認証コード:"
 

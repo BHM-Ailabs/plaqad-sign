@@ -20,6 +20,7 @@ import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useRevalidator } from 'react-router';
 
 import { DocumentSigningDisclosure } from '~/components/general/document-signing/document-signing-disclosure';
+import { SavedSignaturesPanel } from '~/components/general/saved-signatures/saved-signatures-panel';
 
 import { useRequiredDocumentSigningAuthContext } from './document-signing-auth-provider';
 import { DocumentSigningFieldContainer } from './document-signing-field-container';
@@ -78,6 +79,9 @@ export const DocumentSigningSignatureField = ({
 
   const [showSignatureModal, setShowSignatureModal] = useState(false);
   const [localSignature, setLocalSignature] = useState<string | null>(null);
+
+  // The pad reads its value only on mount.
+  const [padKey, setPadKey] = useState(0);
 
   const state = useMemo<SignatureFieldState>(() => {
     if (!field.inserted) {
@@ -290,7 +294,19 @@ export const DocumentSigningSignatureField = ({
             </Trans>
           </DialogTitle>
 
+          <SavedSignaturesPanel
+            value={localSignature ?? ''}
+            onSelect={(savedSignature) => {
+              setLocalSignature(savedSignature);
+              setPadKey((key) => key + 1);
+            }}
+            typedSignatureEnabled={typedSignatureEnabled}
+            uploadSignatureEnabled={uploadSignatureEnabled}
+            drawSignatureEnabled={drawSignatureEnabled}
+          />
+
           <SignaturePad
+            key={padKey}
             className="mt-2"
             fullName={fullName}
             value={localSignature ?? ''}

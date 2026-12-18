@@ -9,7 +9,7 @@ const TYPED_SIGNATURE_MAX_LENGTH = 256;
 // code points and surrogates. None can be produced by the signature pad input.
 const CONTROL_CHARACTER_REGEX = /\p{C}/u;
 
-const ZEmbedSignatureValueSchema = z
+export const ZEmbedSignatureValueSchema = z
   .string()
   .min(1)
   .max(IMAGE_SIGNATURE_MAX_LENGTH)

@@ -23,11 +23,29 @@ Plaqad changes include:
 - "Powered by Documenso" attribution and an in-product link to this source code;
 - default support address and PDF signature reason;
 - request-bound email-code guidance, resend recovery and a separate final signature confirmation after code entry;
-- native Plaqad sign-in for existing, administrator-provisioned Sign accounts.
+- native Plaqad sign-in for existing, administrator-provisioned Sign accounts;
+- [saved signatures](#saved-signatures) for signers.
 
 Signing policy, sealing, audit evidence, document APIs, webhooks and document storage remain unchanged. This repository
 is a fork of Documenso; the exact modifications are the commits on top of upstream tag `v2.21.1`
 (`git log v2.21.1..main`).
+
+### Saved signatures
+
+Signers can keep up to 10 drawn, typed or uploaded signatures and reuse them on any document. The signature dialogs
+on the signing page let them pick, add, update and delete saved signatures. Picking one only fills the signature pad.
+The signer still applies it to each field and completes the document as before.
+
+Signers have no Plaqad Sign accounts, so saved signatures belong to the recipient's email address. They are shared
+across all documents sent to that address. They stay locked until the signer proves control of the mailbox. **Email
+me a code** sends a 6-digit code, valid for 5 minutes, to the recipient's address. Entering it unlocks that browser for
+30 days, or until the signer selects **Lock on this device**. A signing link alone cannot read or change the
+library, so operators who copy links and anyone a link was forwarded to see nothing. A browser unlocked for one
+address never shows those signatures on another recipient's link. The unlock code is separate from a document's
+access code: neither can stand in for the other.
+
+The data is in the `SavedSignature` and `SavedSignatureSession` tables (migration
+`20261218120000_add_saved_signatures`). Sessions are stored as hashes of the cookie token.
 
 ## Private access and Plaqad login
 

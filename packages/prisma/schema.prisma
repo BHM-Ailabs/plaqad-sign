@@ -1299,6 +1299,30 @@ model EmbedSignature {
   @@index([recipientId])
 }
 
+/// A signer's reusable signatures. Signers sign through recipient links without accounts, so the library is keyed
+/// by the lower-cased recipient email and is only reachable through a `SavedSignatureSession` for that email.
+model SavedSignature {
+  id        String   @id @default(cuid())
+  email     String
+  /// PNG data URL (drawn or uploaded) or typed text, as accepted by signature fields.
+  signature String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+}
+
+/// A browser that proved control of `email` with an emailed code. `id` is the sha256 of the cookie token, so a
+/// database read cannot be replayed as a cookie.
+model SavedSignatureSession {
+  id        String   @id
+  email     String
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  @@index([email])
+}
+
 model RateLimit {
   key    String
   action String

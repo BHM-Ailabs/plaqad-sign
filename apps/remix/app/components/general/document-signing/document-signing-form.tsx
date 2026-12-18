@@ -20,6 +20,7 @@ import { useId, useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 
+import { SavedSignaturesPanel } from '~/components/general/saved-signatures/saved-signatures-panel';
 import { getSigningCompletionErrorMessage } from '~/utils/toast-error-messages';
 
 import { AssistantConfirmationDialog, type NextSigner } from '../../dialogs/assistant-confirmation-dialog';
@@ -266,6 +267,15 @@ export const DocumentSigningForm = ({
                         typedSignatureEnabled={document.documentMeta?.typedSignatureEnabled}
                         uploadSignatureEnabled={document.documentMeta?.uploadSignatureEnabled}
                         drawSignatureEnabled={document.documentMeta?.drawSignatureEnabled}
+                        renderBeforePad={(pad) => (
+                          <SavedSignaturesPanel
+                            value={pad.value}
+                            onSelect={pad.onChange}
+                            typedSignatureEnabled={document.documentMeta?.typedSignatureEnabled}
+                            uploadSignatureEnabled={document.documentMeta?.uploadSignatureEnabled}
+                            drawSignatureEnabled={document.documentMeta?.drawSignatureEnabled}
+                          />
+                        )}
                       />
                     </div>
                   )}

@@ -1,0 +1,3 @@
+export const SAVED_SIGNATURES_LIMIT = 10;
+
+export const SAVED_SIGNATURE_SESSION_DAYS = 30;
