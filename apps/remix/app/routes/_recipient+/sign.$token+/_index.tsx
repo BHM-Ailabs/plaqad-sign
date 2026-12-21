@@ -49,6 +49,7 @@ import { DocumentSigningProvider } from '~/components/general/document-signing/d
 import { DocumentSigningSenderDisabledPage } from '~/components/general/document-signing/document-signing-sender-disabled-page';
 import { EnvelopeSigningProvider } from '~/components/general/document-signing/envelope-signing-provider';
 import { RecipientBranding } from '~/components/general/recipient-branding';
+import { SavedSignaturesProvider } from '~/components/general/saved-signatures/saved-signatures-provider';
 import { useCspNonce } from '~/utils/nonce';
 import { superLoaderJson, useSuperLoaderData } from '~/utils/super-json-loader';
 
@@ -482,32 +483,34 @@ const SigningPageV1 = ({ data }: { data: Awaited<ReturnType<typeof handleV1Loade
   }
 
   return (
-    <DocumentSigningProvider
-      email={recipient.email}
-      fullName={user?.email === recipient.email ? user?.name : recipient.name}
-      signature={user?.email === recipient.email ? user?.signature : undefined}
-      typedSignatureEnabled={document.documentMeta?.typedSignatureEnabled}
-      uploadSignatureEnabled={document.documentMeta?.uploadSignatureEnabled}
-      drawSignatureEnabled={document.documentMeta?.drawSignatureEnabled}
-    >
-      <DocumentSigningAuthProvider documentAuthOptions={document.authOptions} recipient={recipient} user={user}>
-        {sessionData?.user && <AuthenticatedHeader />}
+    <SavedSignaturesProvider token={recipient.token} email={recipient.email}>
+      <DocumentSigningProvider
+        email={recipient.email}
+        fullName={user?.email === recipient.email ? user?.name : recipient.name}
+        signature={user?.email === recipient.email ? user?.signature : undefined}
+        typedSignatureEnabled={document.documentMeta?.typedSignatureEnabled}
+        uploadSignatureEnabled={document.documentMeta?.uploadSignatureEnabled}
+        drawSignatureEnabled={document.documentMeta?.drawSignatureEnabled}
+      >
+        <DocumentSigningAuthProvider documentAuthOptions={document.authOptions} recipient={recipient} user={user}>
+          {sessionData?.user && <AuthenticatedHeader />}
 
-        <div className="mt-8 mb-8 px-4 md:mt-12 md:mb-12 md:px-8">
-          <DocumentSigningPageViewV1
-            recipient={recipientWithFields}
-            document={document}
-            fields={fields}
-            completedFields={completedFields}
-            isRecipientsTurn={isRecipientsTurn}
-            allRecipients={allRecipients}
-            nextRecipient={nextRecipient ?? undefined}
-            includeSenderDetails={includeSenderDetails}
-            branding={branding}
-          />
-        </div>
-      </DocumentSigningAuthProvider>
-    </DocumentSigningProvider>
+          <div className="mt-8 mb-8 px-4 md:mt-12 md:mb-12 md:px-8">
+            <DocumentSigningPageViewV1
+              recipient={recipientWithFields}
+              document={document}
+              fields={fields}
+              completedFields={completedFields}
+              isRecipientsTurn={isRecipientsTurn}
+              allRecipients={allRecipients}
+              nextRecipient={nextRecipient ?? undefined}
+              includeSenderDetails={includeSenderDetails}
+              branding={branding}
+            />
+          </div>
+        </DocumentSigningAuthProvider>
+      </DocumentSigningProvider>
+    </SavedSignaturesProvider>
   );
 };
 
@@ -572,22 +575,24 @@ const SigningPageV2 = ({ data }: { data: Awaited<ReturnType<typeof handleV2Loade
   }
 
   return (
-    <EnvelopeSigningProvider
-      envelopeData={data.envelopeForSigning}
-      email={recipient.email}
-      fullName={user?.email === recipient.email ? user?.name : recipient.name}
-      signature={user?.email === recipient.email ? user?.signature : undefined}
-    >
-      <DocumentSigningAuthProvider documentAuthOptions={envelope.authOptions} recipient={recipient} user={user}>
-        <EnvelopeRenderProvider
-          version="current"
-          envelope={envelope}
-          envelopeItems={envelope.envelopeItems}
-          token={recipient.token}
-        >
-          <DocumentSigningPageViewV2 />
-        </EnvelopeRenderProvider>
-      </DocumentSigningAuthProvider>
-    </EnvelopeSigningProvider>
+    <SavedSignaturesProvider token={recipient.token} email={recipient.email}>
+      <EnvelopeSigningProvider
+        envelopeData={data.envelopeForSigning}
+        email={recipient.email}
+        fullName={user?.email === recipient.email ? user?.name : recipient.name}
+        signature={user?.email === recipient.email ? user?.signature : undefined}
+      >
+        <DocumentSigningAuthProvider documentAuthOptions={envelope.authOptions} recipient={recipient} user={user}>
+          <EnvelopeRenderProvider
+            version="current"
+            envelope={envelope}
+            envelopeItems={envelope.envelopeItems}
+            token={recipient.token}
+          >
+            <DocumentSigningPageViewV2 />
+          </EnvelopeRenderProvider>
+        </DocumentSigningAuthProvider>
+      </EnvelopeSigningProvider>
+    </SavedSignaturesProvider>
   );
 };

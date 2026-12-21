@@ -26,6 +26,7 @@ import { OrganisationLimitAlertEmailTemplate } from '../../../templates/organisa
 import { RecipientExpiredTemplate } from '../../../templates/recipient-expired';
 import { RecipientRemovedFromDocumentTemplate } from '../../../templates/recipient-removed-from-document';
 import { ResetPasswordTemplate } from '../../../templates/reset-password';
+import { SavedSignatureUnlockEmailTemplate } from '../../../templates/saved-signature-unlock';
 import { TeamDeleteEmailTemplate } from '../../../templates/team-delete';
 import { TeamEmailRemovedTemplate } from '../../../templates/team-email-removed';
 
@@ -373,6 +374,16 @@ export const templates: Record<string, TemplateDefinition> = {
       userEmail: { type: 'text', label: 'User email', default: 'lucas@documenso.com' },
       userName: { type: 'text', label: 'User name', default: 'Lucas Smith' },
       expiresInMinutes: { type: 'number', label: 'Expires in (min)', default: 10 },
+    },
+  },
+  'saved-signature-unlock': {
+    name: 'Saved signature unlock',
+    group: 'Recipients',
+    component: SavedSignatureUnlockEmailTemplate,
+    fields: {
+      code: { type: 'text', label: 'Code', default: '123456' },
+      userName: { type: 'text', label: 'User name', default: 'Lucas Smith' },
+      expiresInMinutes: { type: 'number', label: 'Expires in (min)', default: 5 },
     },
   },
 

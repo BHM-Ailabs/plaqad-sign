@@ -8,6 +8,7 @@ import { RecipientRole } from '@prisma/client';
 import { useMemo } from 'react';
 
 import { useEmbedSigningContext } from '~/components/embed/embed-signing-context';
+import { SavedSignaturesPanel } from '~/components/general/saved-signatures/saved-signatures-panel';
 
 import { useRequiredEnvelopeSigningContext } from '../document-signing/envelope-signing-provider';
 
@@ -124,6 +125,15 @@ export default function EnvelopeSignerForm() {
               typedSignatureEnabled={envelope.documentMeta.typedSignatureEnabled}
               uploadSignatureEnabled={envelope.documentMeta.uploadSignatureEnabled}
               drawSignatureEnabled={envelope.documentMeta.drawSignatureEnabled}
+              renderBeforePad={(pad) => (
+                <SavedSignaturesPanel
+                  value={pad.value}
+                  onSelect={pad.onChange}
+                  typedSignatureEnabled={envelope.documentMeta.typedSignatureEnabled}
+                  uploadSignatureEnabled={envelope.documentMeta.uploadSignatureEnabled}
+                  drawSignatureEnabled={envelope.documentMeta.drawSignatureEnabled}
+                />
+              )}
             />
           </div>
         )}
